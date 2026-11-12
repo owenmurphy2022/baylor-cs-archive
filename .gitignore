@@ -1,0 +1,37 @@
+cat << 'EOF' > .gitignore
+# macOS
+.DS_Store
+
+# Java / Maven build outputs
+target/
+bin/
+out/
+*.class
+*.jar
+
+# C / C++ / CMake build outputs
+cmake-build-debug/
+Assignments/A1/PrerequisiteEval/exe
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse
+.metadata/
+.settings/
+.classpath
+.project
+
+# Visual Paradigm backups & locks (keeps main .vpp files)
+*.vpp.bak_*
+*.vpp.lck
+
+# Runtime logs & helper scripts
+*.log
+*.log.*
+list_files.py
+
+# Duplicate submission zips (optional - remove this line if you want to keep your submitted .zip archives)
+*.zip
+EOF
