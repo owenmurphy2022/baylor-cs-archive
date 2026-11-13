@@ -1,0 +1,5 @@
+
+Reading People from input...
+Finished reading from file.
+
+k: 0
