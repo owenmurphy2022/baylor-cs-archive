@@ -1,0 +1,43 @@
+cat << 'EOF' > .gitignore
+# macOS & Office temp files
+.DS_Store
+~$*.docx
+~$*.pptx
+
+# C / C++ compiled binaries & build folders
+*.o
+*.obj
+*.exe
+*.out
+a.out
+*.dSYM/
+cmake-build-debug/
+cmake-build-release/
+Debug/
+Release/
+build/
+
+# IDEs & Editors (CLion, Xcode, VS Code, Vim)
+.idea/
+*.iml
+.vscode/
+xcuserdata/
+.settings/
+.classpath
+.project
+*.swp
+.swp
+
+# LaTeX build artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Helper scripts & duplicate submission zips
+list*.py
+*.zip
+EOF

@@ -1,0 +1,134 @@
+\documentclass{article}
+
+\usepackage[left=1in, right=1in, bottom=1in, top=1in]{geometry}
+\usepackage{amsmath} %align*
+\usepackage{amssymb} % blacksquare
+\usepackage{lipsum}
+\usepackage{pgf}
+\usepackage[absolute, overlay]{textpos}
+\usepackage{enumitem}
+\usepackage{multirow} % multirow
+
+\setlength{\TPHorizModule}{1.0 pt}
+\textblockorigin{\paperwidth}{0.0 pt}
+%% set the origin used by 'textpos' to be top right corner of page
+
+\title{Homework 0}
+\date{}
+\author{}
+
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{fancyhdr}
+\usepackage[normalem]{ulem} % \sout()
+
+\begin{document}
+\pgfmathwidth{"top right corner at page \thepage"}
+%% the width of text is stored in '\pgfmathresult'
+\begin{textblock}{\pgfmathresult}[1, -.5](0, 0)
+	%% value of '\pgfmathresult' is used to set the width of text block
+	%% '[1, 0]' sets the anchor point of text block to be its top right corner
+	%% '(0, 0)' sets the anchor point right at the origin which is set by '\textblockorigin' in the preamble
+	\noindent
+	Owen Murphy \\
+	CSI 3334 \\
+	HW 0 \\
+	06-12-2020
+\end{textblock}
+
+\pagenumbering{gobble}
+\maketitle
+
+1. Define what is meant by the run-time stack, and the run-time heap. Explain how each of them are used. \\ \\
+The run-time stack is the location in memory where local variables, function parameters, return addresses, and return values are stored. When a function is called it is pushed onto the stack and when the function returns, it is popped off the stack. When popped off the stack, any memory allocated within the scope of the function is gone. Meaning, the lifetime of memory allocation on the runtime stack are dependent on the scope in which memory was allocated. \\ \\
+The run-time heap is different from the run-time stack where its memory can be managed dynamically. This implies that when memory is allocated, the programmer may choose to add additional memory or delete unwanted memory at anytime. It is also dependent of the user to delete its memory as the lifetime of memory allocated on the heap is independent of the scope in which is was allocated. Meaning memory on the help does not go away as the it goes out of scope. It is up to the programmer to delete memory. \\ \\ \\
+
+2. When the following function runs, what variables and memory live on the run-time stack? What variables and memory live on the on the run-time heap? The things you should consider are underlined. \\ \\
+\begin{tabular} {c | c}
+	run-time stack & run-time heap \\ \hline
+	int v & new Node(v, head)\\
+	Node *n & \\
+	Node *next & \\
+	int numberElements & \\
+	Node *head & \\
+	int i & \\
+	int v & \\
+\end {tabular}
+\\ \\ \\ 
+
+3. Using proof by induction, prove that the sum of integers 1, 2, ..., n is equal to n(n+1)/2. \\ 
+This expression is equivalent to saying $\sum_{i=1}^{n}i = \frac{n(n+1)}{2}$ and we will use this form during the proof.\\ \\
+\textbf{Theorem:} For integers 1, 2, $\dots$, n \\ \\
+\[\sum_{i=1}^{n}i = \frac{n(n+1)}{2}\]
+\textbf{Proof.} \\
+By Induction on n. \\ \\
+\textbf{Base case:} n = 1 \\ \\
+When n = 1, the left side of the equation is $\sum_{i=1}^{1} = 1$. \\ \\
+When n = 1, the right side of the equation is $\frac{1(1+1)}{2} = \frac{1(2)}{2} = 1$. \\ \\
+Therefore, $\sum_{i=1}^{1}i = \frac{1(1+1)}{2}.$ \\ \\
+\textbf{Inductive step:} Suppose that for positive integer k, $\sum_{i=1}^{k}i = \frac{k(k+1)}{2}$, then we will show that \\
+\[\sum_{i=1}^{k+1}i = \frac{(k + 1)(k + 2)}{2}\] \\
+Starting out with the left side of the equation to be proven: \\ \\
+\begin{align*}
+	\sum_{i=1}^{k+1}i &= \sum_{i=1}^{k}i + (k + 1) \hspace{1.5cm} \text{pull out last term} \\ \\
+	&= \frac{k(k+1)}{2} + (k + 1) \hspace {1cm} \text{by inductive hypothesis} \\ \\
+	&=\frac{k(k+1) + 2(k+1)}{2} \\ \\
+	&= \frac{(k+1)(k+2)}{2} \hspace{1cm} \text{By algebra}\\ \\
+\end{align*}
+Therefore, $\sum_{i=1}^{k+1}i = \frac{(k+1)(k+2)}{2}.\text { } \blacksquare$  \\ \\ \\
+
+4. What are the four fundamental rules of recursion? After listing them, design a recursive function that follows the four rules and explain how it follows each of them. \\ \\
+The four fundamental rules of recursion:
+\begin{enumerate}
+	\item Base Case: the trivial case that is solved without recursion.
+	\item Making Progress: a recursive call must always make progress towards the base case.
+	\item Design Rule: We assume all recursive calls work using proof by induction.
+	\item Compound Interest Rule: Do not duplicate work by solving the same instance already solved in separate recursive calls.
+\end{enumerate}
+\vspace{.5cm}
+Here is a simple factorial function that follows the 4 rules of recursion. \\ \\
+unsigned int fact(unsigned int n) \{ 
+\begin{itemize}
+	\item[] if ( n  == 0 ) \{
+	\begin{itemize}
+		\item[] return 1;
+	\end{itemize}
+	\} else \{
+	\begin{itemize}
+		\item[] return n $\cdot$ fact(n - 1); 
+	\end{itemize}
+	\}
+\end{itemize}
+\} \\ \\ \\
+Base Case: fact(0) = 1. This function returns 1 if 0 is the parameter and thus exits without recursion. \\
+Making progress: when calling the fact(2), the function will call itself with 2 * fact(1), then with 1 * fact(0). fact(0) is 1 without recursion. Thus we make progress towards base case. \\ 
+Design Rule: Each recursive call will call the its natural number, say n, -1, i.e. it will will fact(n - 1) \\
+Compound Interest Rule: The function is not duplicating work. The example with fact(2), no duplicate calls were were to calculate itself again or the other recursive calls. \\ \\ \\
+5) Will the following C++ function terminate for all inputs? Prove your answer. You should assume that the int type does not wrap around. That is, it will not overflow; the int type can represent any integer, positive or negative. \\ \\
+The functions will not terminate for all inputs. The input range $[-1, \infty)$ are valid but it will terminate for inputs $[2, \infty).$ The reasoning is below. \\ \\ 
+This is a function that takes in an integers as a parameter. This function initializes i to 0 and increments and outputs i until i does not equal the integer passed in. We can see that for the input -1, the the initialized value of i = 0 is equivalent to n + 1 when n = -1. Thus, the loop will not run. Furthermore, for any number n $\geq$ -1, the value of i will eventually reach a higher positive value of (n + 1) by being incremented. This is because  (n + 1) $\geq$ i, for n $\in [-1,\infty)$ and when i is incremented an inumerable amount of times, it will eventually surpass n + 1, thus, it will terminate. Now for n = -2, the comparison is i = 0 $!=$ -1. When i increments it will never get below zero. Thus it will terminate when n = -2. Furthermore, it will terminate for inputs less than -2 as well because n will not reach a negative number.  \\ \\ \\ 
+6) What are the two things that define an Abstract Data Type (ADT)? \\ \\
+An Abstract Data Type, also known as a data structure, is defined by the data it contains as well as the operations it performs on its data. \\ \\
+7) Your book identifies a set of guidelines for passing parameters that are (a) small and need not be modified, (b) large and must not be modified, and (c) anything that may be modified. However, these differ from the conventions we will use in this class. How are they different?
+\begin{enumerate}[label=(\alph*)]
+	\item Pass-by-value parameters into a function. These values are copied into a function with different names. In addition, any modifications that a function makes to the values passed in will not be reflected when function returns. This is ideal for a function that returns the average of two numeric values.
+	\item Parameters are call-by-reference-to-a-constant. This makes it so that large amounts of data is not being copied that will not be modified (which is inefficient). Instead the function is makes alias names for each parameter allowing direct access to the contents but treating the value as a constant so the function cannot make modifications to it.
+	\item Parameters are call-by-lvalue-reference, or call-by-reference for short. This prevents data from being copied but allows for the function to change the value of the parameters being passed in. This done by creating alias names for each which gives direct access to the location that each content is being stored at, thus, allowing for modifications of the conents
+\end{enumerate}
+8) What are the "big three" functions that any C++ class must have if it allocates its own memory (on the heap)? Explain why are they needed. \\ \\
+The big three are the destructor, copy assignment operator, and the copy constructor. 
+The reasons are as follows: \\
+\begin{itemize}
+	\item When a programmer creates a class in C++ that allocates memory to the heap, the programmer must define the destructor to delete the dynamic memory. This is because any memory allocated on the heap must be managed by the programmer. The destructor will not deallocate the memory for him or her.
+	\item The default Copy Assignment Operator for C++ does a member-wise copy. Because of this, the assignment operator method will only copy the address that the pointer that was passed in resulting in two pointers of different objects pointing to the same location on the heap. Thus, the programmer must define the copy assignment operator to allocate memory on the heap then copy the vales to get a deep copy of another object.
+	\item The Copy Constructor for C++ when working with memory is simply a member-wise copy. In other words, only the address that a pointer, from the passed in object, is pointing to is copied. Thus, having two pointers point to the same location on the heap. This is known as a shallow copy. Instead, the programmer must define a copy constructor that allocates memory on the heap and copies values over. This is known as a deep copy and, thus, makes a full copy of the object passed in.
+\end{itemize}
+
+
+
+
+
+
+
+\end{document}

@@ -1,0 +1,3 @@
+Total delay: 10
+Best server(s):
+waco_server
