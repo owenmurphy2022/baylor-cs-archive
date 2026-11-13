@@ -1,0 +1,20 @@
+Find the names of players who hit more hr in every season that Prince Fielder (playerid = 'fieldpr01') hit in the same season
+
+select concat(nameFirst, ' ', nameLast) as name from people natural join batting b0 where not exists ((select yearid from batting where playerid = 'fieldpr01') except (select yearid from batting b1 where b0.playerid = b1.playerid and b0.yearid = b1.yearid group by playerid, yearid having sum(hr) > (select sum(hr) from batting b2 where playerid = 'fieldpr01' and b0.yearid = b2.yearid group by yearid)));
+
+darnatr01
+
+select concat(nameFirst, ' ', nameLast) as name from people natural join batting b0 where not exists ((select yearid from batting where playerid = 'darnatr01') except (select yearid from batting b1 where b0.playerid = b1.playerid and b0.yearid = b1.yearid group by playerid, yearid having sum(hr) > (select sum(hr) from batting b2 where playerid = 'darnatr01' and b0.yearid = b2.yearid group by yearid)));
+
+
+*** correct answer ***
+select distinct nameLast form batting b0 natural join people p where not exists ((select yearid from batting where playerid = 'darnatr01') except (select yearid from batting b1 where b0.playerid = b1.playerid group by playerid, yearid having sum(hr) > (select sum(hr) from batting b2.yearid = b1.yearid and playerid = 'darnatr01')));
+
+
+*** Find the names of players who hit more home runs in every season than Prince Fielder (playerid = 'fieldpr01') hit in the same season. Include seasons Fielder did not player. ***
+
+select distinct concat(nameFirst, ' ', nameLast) as name from people natural join batting b0 where exists ((select yearid from batting b1 where b0.playerid = b0.playerid group by playerid, yearid having sum(hr) > (select sum(hr) from batting b2 where playerid = 'fieldpr01' and b0.yearid = b1.yearid)) except (select yearid from batting b2 where playerid = 'fieldpr01'));
+
+
+*** correct answer ***
+select distinct nameLast from batting b0 natural join people where not exists (select yearid from batting b1 where b0.playerid = b1.playerid group by playerid, yearid having sum(Hr) <= (select sum(hr) from batting b2 where b2.yearid = b1.yearid and playerid = 'darnatr01'));

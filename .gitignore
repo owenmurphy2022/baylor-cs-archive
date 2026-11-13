@@ -1,0 +1,37 @@
+cat << 'EOF' > .gitignore
+# macOS & Office temp files
+.DS_Store
+~$*.docx
+~$*.pptx
+
+# Database credentials & environment secrets
+.env
+.flaskenv
+*config.py
+secrets.json
+credentials.json
+
+# Local database binaries & dumps (keep .sql schema/query scripts)
+*.sqlite
+*.sqlite3
+*.db
+*.mdb
+
+# Python / Web / IDE artifacts
+__pycache__/
+*.pyc
+venv/
+.venv/
+.idea/
+.vscode/
+*.swp
+.swp
+
+# Visual Paradigm locks & backups
+*.vpp.bak_*
+*.vpp.lck
+
+# Logs & duplicate submission zips
+*.log
+*.zip
+EOF

@@ -1,0 +1,4 @@
+we can do
+
+$ flask run --host=129.62.148.37 (where host ="" is the ip address that the web app listens on)
+

@@ -1,0 +1,19 @@
+/* Owen Murphy */
+/* Assignment 1 */
+
+use baseball;
+
+/* 1. Find the playerID of people less than 5 feet tall. */
+select playerID from people where height < 60;
+
+/* 2. Find the playerID of pitchers with more than 20 wins after 2010 */
+select playerID from pitching as S where S.W > 20 and S.yearID > 2010;
+
+/* 3. Find the playerID of people who are taller than 6'8" and who do not have a death date */
+select playerID from people as P where P.height > 80 and P.death_date is NULL;
+
+/* 4. Find the first name and last name of people in the database with a birth country starting with 'Be'. */
+select nameFirst, nameLast from people as P where P.birthCountry like 'Be%';
+
+/* 5. Find the playerID of people who debut was this year. Note! The answer will be the empty set. However, your query should work for any day that it is executed. */
+select playerID from people as P where P.debut between "2020-01-01" and now();

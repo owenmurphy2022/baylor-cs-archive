@@ -1,0 +1,24 @@
+find the playerid and teamid such that the pitcher whon more games in a stint than the teams won in the season. Consider only years after 1900. Include the year for the pitcher and the team in the output.
+
+select p.playerid, p.yearid, t.teamid, t.yearid from teams as t, pitching as p where p.W > t.W (known as a theta join) and p.yearid > 1900 and t.yearid > 1900
+
+
+
+Find the number of different teammates for Babe Ruth (do not assume the playerid). A player is considered a teammate if he played on the same team in the same season.
+select count(distinct b0.playerid) from batting b0, batting b1 natural join people p where b0.teamid = b1.teamid and b0.yearid = b1.yearid and p.nameFirst = 'Babe' and p.nameLast = 'Ruth'
+
+
+
+from batting join people using(playerid)
+
+SQL does not support FULL OUTER JOIN
+
+
+### find the names of people that do not bat but are on the team.
+select nameFirst, nameLast from batting right join people using(playerid) where id is null;
+
+
+
+how to determine # rbi's team had in a season 
+
+select teamid, rbi, 

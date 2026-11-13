@@ -1,0 +1,36 @@
+/* Owen Murphy */
+/* Assignment 2 */
+
+/* (1) Find the name (first name followed by last name in one field ) of people with an unknown birth year and known first name. */
+select concat(nameFirst, ' ', nameLast) as 'name' from people where birthYear is NULL and nameFirst is NOT NULL;
+
+/* (2) Using the IN construct, find the playerId of pitchers not in the AL or NL who pitched after 1901. Limit the results to pitchers with more than 300 innings pitched in a stint (more than 900 IPouts). Output the playerid. */
+select playerID from pitching where lgID not in ('AL', 'NL') and yearID > 1901 and IPouts > 900;
+
+/* (3) Find the number of batters who played in the AL between 1900 and 1902. . */
+select count(distinct playerID) as 'number of batters' from batting where lgID = 'AL' and yearID between 1900 and 1902;
+
+/* (4) Calculate the ERA of the pitcher with playerid 'gibsobo01' in 1968. ERA is ER*9/IP. Output the computed ERA and the one stored in the database.*/ 
+select ERA, round((ER * 3 * 9 / ipouts), 2) as 'calculated ERA (rounded to 2 dec places)' from pitching where playerid = 'gibsobo01' and yearid = 1968;
+
+/* (5) Find the name of people whose debut was in March of any year.  */
+select concat(nameFirst, ' ', nameLast) as 'name' from people where debut like '____-03-__';
+
+
+/* (6) Find the playerid of all players who hit more than 50 HR in one season (not one stint!)*/ 
+select distinct playerid from batting group by playerid, yearid having sum(hr) > 50;
+
+/* (7) Find the teamid and yearid of all teams who had more than 60 different batters in one season. */
+select teamid, yearid from batting group by teamid, yearid having count(playerid) > 60;
+
+/* (8) Output the playerid and ERA of all pitchers with at least 162 IP in 2019 in the AL ordered by ERA descending. Consider only pitchers with enough IP in one stint. */
+select playerid, ERA from pitching where yearid = 2019 and lgID = 'AL' and (IPouts / 3) >= 162 order by ERA desc;
+
+/* (9) Output the playerid and ERA of all pitchers with at least 162 IP in 2019 in the AL ordered by ERA descending. Limit the ERA to 2 decimal places. Note! To generate the correct values, you need to compute the ERA yourself. */
+select distinct playerid, cast(sum(er)*27/sum(ipouts)as decimal(10,2)) as era from pitching where yearid = 2019 and lgid = 'AL' group by playerid having (sum(ipouts)/3) >= 162 order by era desc;
+
+/* (10) Find the number of pitchers on each team in the AL in 1968. Output the teamid and the number of pitchers.*/ 
+select teamid, count(distinct playerid) as 'number of pitchers' from pitching where lgID = 'AL' and yearid = 1968 group by teamid;
+
+
+
