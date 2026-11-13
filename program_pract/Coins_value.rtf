@@ -1,0 +1,82 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2513
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww10800\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 .586\
+.MODEL FLAT\
+\
+INCLUDE io.h\
+\
+.STACK 4096\
+\
+.DATA\
+prompt1	BYTE		\'93Enter number pennies:\'94, 0\
+prompt2	BYTE		\'93Enter number nickels:\'94, 0\
+prompt3	BYTE		\'93Enter number dimes:\'94, 0\
+prompt4	BYTE		\'93Enter number quarters:\'94, 0\
+prompt5 	BYTE		\'93Enter number 50-cent piece:\'94, 0\
+prompt6	BYTE		\'93Enter number Dollars:\'94, 0\
+string		BYTE		40 DUP (?)\
+msg	 	BYTE		\'93Coin Information\'94, 0\
+line1		BYTE		\'93Number of coins: \'93\
+numCoins	BYTE		11 DUP (?), 0dh, 0ah\
+line2		BYTE		\'93Doallars: \'93\
+total		BYTE		11 DUP (?), 0dh, 0ah\
+line3 		BYTE		\'93Cents: \'93\
+cents		BYTE		11 DUP (?), 0\
+\
+.CODE\
+_MainProc PROC\
+\
+	input	prompt1, string, 40		; prompt user for pennies\
+	atod	string				; convert user input to numeric (eax)\
+	mov 	ecx, eax			; init # coins to pennies\
+	mov	ebx, eax			; init total to pennies\
+\
+	input	prompt2, string, 40		; prompt user for nickels\
+	atod	string				; convert user input to numeric (eax)\
+	add 	ecx, eax			; add nickels to # coins\
+	imul	eax, 5				; compute $ amnt in nickels\
+	add	ebx, eax			; add nickel amount to total\
+\
+	input	prompt3, string, 40		; prompt user for dimes\
+	atod	string				; convert user input to numeric (eax)\
+	add 	ecx, eax			; add dimes to # coins\
+	imul	eax, 10			; compute $ amnt in dimes\
+	add	ebx, eax			; add dime amount to total\
+\
+	input	prompt2, string, 40		; prompt user for quarters\
+	atod	string				; convert user input to numeric (eax)\
+	add 	ecx, eax			; add quarters to # coins\
+	imul	eax, 25			; compute $ amnt in quarters\
+	add	ebx, eax			; add quarter amount to total\
+	\
+	input	prompt2, string, 40		; prompt user for 50-cent piece\
+	atod	string				; convert user input to numeric (eax)\
+	add 	ecx, eax			; add 50-cent piece to # coins\
+	imul	eax, 50			; compute $ amnt in 50-cent piece\
+	add	ebx, eax			; add piece amount to total\
+\
+	input	prompt2, string, 40		; prompt user for dollars\
+	atod	string				; convert user input to numeric (eax)\
+	add 	ecx, eax			; add dollars piece to # coins\
+	imul	eax, 100			; compute $ amnt in Dollars\
+	add	eax, ebx			; add dollar amount to total\
+\
+	cdq					; prepare the dividend\
+	mov	ebx, 100			; prepare the divisor\
+	div	ebx				; dollar amnt -> eax, cents -> edx\
+	dtoa 	total, eax			; save dollar amount \
+\
+	dtoa	cents, edx			; save the cents \
+\
+	output	result, depth			; display result to stdout\
+\
+	sub	eax, eax			; init return code to zero\
+	ret					; return to calling code\
+\
+_MainProc ENDP\
+END}

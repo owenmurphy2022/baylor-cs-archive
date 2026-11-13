@@ -1,0 +1,82 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2513
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww10800\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 p1		BYTE		\'93Enter upper bound for Gaussian Sum:\'94, 0\
+value		BYTE		40 DUP (?)\
+result		BYTE		\'93The Gaussian Sum is\'94, 0\
+sum		BYTE		11 DUP (?), 0\
+\
+.CODE\
+_MainProc PROC\
+\
+	input	p1, value, 40		; prompt/read user\'92s input\
+	atod	value			; conver input to numeric\
+	sub	ebx, ebx		; init counter to 0\
+	sub 	ecx, ecx		; init sum to 0\
+\
+TOP:\
+	add	ecx, ebx		; add counter to sum\
+	inc 	ebx			; inc	counter\
+	cmp 	ebx, eax		; compare counter to N\
+	jbe 	TOP			; if counter <= N keep going	\
+_MainProc ENDP\
+END\
+\
+\
+GUAS 2\
+	sub	ecx, ecx		; clear sum, just in case\
+	input 	p1, value, 40		; \
+	atod	value			; convert input to numeric\
+	cmp	eax, ecx		; if N = 0, sum = 0 and \
+	je 	DONE			; we\'92re DONE\
+	mov	ecx, 1			; init sum to 1\
+	cmp 	eax, 1			; what if input is 1?\
+	je	DONE			; if input < 1, were done\
+	mov	ebx, 2			; init counter to 2\
+\
+\\\\ same loop\
+\
+\
+\
+\
+\
+Gauss v3\
+\
+	input	p1, value, 40\
+	atod	value\
+	cmp 	eax, 1\
+	jl	DONE\
+	sub 	ebx, ebx\
+	\
+TOP:	\
+	add 	ebx, eax\
+	dec	eax\
+	jnz 	TOP\
+	\
+DONE:\
+	dtoa	sum, ebx\
+	output result, sum\
+	\
+\
+\
+\
+Gauss v4\
+	input	p1, value, 40\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 	atod	value\
+	mov 	ecx, eax\
+	jecx	DONE\
+	sub 	ebx, ebx\
+	\
+TOP:	\
+	add 	ebx, eax\
+	loop	TOP\
+	\
+DONE:\
+	dtoa	sum, ebx\
+	output result, sum\
+}

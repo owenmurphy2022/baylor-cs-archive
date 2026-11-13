@@ -1,0 +1,73 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2513
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww10800\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 void __declspec(naked) asmArea(float, float&)\
+\{\
+	__asm \
+	\{\
+	START:\
+		push	ebp\
+		mov 	ebp, esp\
+		push	ebx\
+		\
+		finit \
+		fld	DWORD PTR[ebp+8]\
+		fmul	ST,ST(0)\
+		fldpi\
+		fmul\
+		mov	ebx, [ebp+12]\
+		fstp	DWORD PTR[ebx]\
+\
+		pop	ebx\
+		pop	ebp\
+		ret\
+	\}\
+\}\
+\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 void __declspec(naked) asmArea(float, float&)\
+\{\
+	__asm \
+	\{\
+	START:\
+		push	ebp\
+		mov 	ebp, esp\
+		push	ebx\
+		\
+		finit \
+		fld	DWORD PTR[ebp+8]\
+		fadd	ST,ST\
+		fldpi\
+		fmul\
+		mov	ebx, [ebp+12]\
+		fstp	DWORD PTR[ebx]\
+\
+		pop	ebx\
+		pop	ebp\
+		ret\
+	\}\
+\}\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 \
+\
+\
+Int main () \{\
+	float radius, area, circumf;	\
+	\
+	cout << \'93This program will\'85\\n\'94;\
+	cout << \'93Enter pos radius r\\n\'94;\
+	\
+	asmArea(radius, area);\
+	\
+	asmCircumf(radius, circumf);\
+\
+	cout << \'93\\nFor a circle of radius \'93 << radius << \'93, the area is \'93 \
+	<< area << \'93\\n adn the circumference is \'93 << circumf << endl;\
+\
+	cout << endl;\
+	return 0;\
+\}}

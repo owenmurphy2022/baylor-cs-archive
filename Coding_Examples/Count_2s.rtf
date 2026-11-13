@@ -1,0 +1,45 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2513
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww10800\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \'85\
+\
+.DATA\
+p1 		BYTE		\'93Enter value:\'94, 0\
+value		BYTE		20 DUP (?)\
+label1		BYTE		\'93Total entered? Total twos?\'94, 0\
+label2		BYTE		\'93Total values entered:\'94\
+count		BYTE		6 DUP (?), 0dh, 0ah\
+		BYTE		\'93Total two entered:\'94\
+count		BYTE		6 DUP (?), 0\
+\
+.CODE\
+_MainProc PROC\
+		sub 	dx, dx		; init count2 to zero\
+		mov	cx, dx		; init count to zero\
+		\
+	TOP:	\
+		input 	p1, value, 20	; prompt for value, read ASCII\
+		atow	value		; convert 	ASCII	\
+		inc	cx		; inc # of values entered\
+		cmp	ax, 2		; is value == 2?\
+		jne	NEXT		; if value != 2 goto NEXT		\
+		inc 	dx		; else inc count2\
+		cmp 	dx, 3		; have we entered 3 2\'92s ?\
+		je 	DONE		; if three 2\'92s entered, we\'92re DONE\
+	NEXT:	\
+		cmp 	cx, 10		; have we entered 10 values yet?\
+		jle	TOP		; if count <= 10 get another value\
+\
+	DONE:\
+		wtoa	coutn2, dx	; convert conunt2 to ASCII, store\
+		wtoa	count, cx	; convert cuont to ASCII, store\
+		output	label1, label2	; display total #values to screen\
+		\
+		sub 	eax, eax	; \
+\
+_MainProc ENDP\
+END}

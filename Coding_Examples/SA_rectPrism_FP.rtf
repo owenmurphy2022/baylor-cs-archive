@@ -1,0 +1,64 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2513
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww10800\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \
+void __declspec(naked) asmSurfaceArea(float, float, float, float&) \
+\{\
+	__asm\
+	\{\
+	START:\
+		push	ebp\
+		mov	ebp, esp\
+		push	ebx\
+	\
+		finit\
+		fld	DWORD PTR[ebp+16]	// h\
+		fld	ST				// h	h\
+		fld	DWORD PTR[ebp+12]	// w 	h 	h\
+		fld	DWORD PTR[ebp+8]	// l 	w	h	h\
+		fmul	ST(3), ST			// l	w	h	lh\
+		faddp	ST(2), ST			// w	l+h	lh\
+		fmul					// w(l+h)	lh\
+		fadd					// w(l+h) + lh\
+		fadd 	ST, ST			// 2x ^\
+		mov	ebx, [ebp+20]\
+		fstp	DWORD PTR[ebx]\
+	\
+		popp 	ebx\
+		pop	ebp\
+		ret\
+		\
+	\}\
+\}\
+\
+\
+\
+\
+Int main () \{\
+\
+	float length, width, height, sArea;\
+	\
+	cout << \'93This \'85. \\n\'94;\
+	\
+	do \{ \
+		cout << \'93length:\\n\'94;\
+		cin >> length;\
+		cout << \'93wdith:\\n\'94;\
+		cin >> width;\
+		cout << \'93height\\n\'94;\
+		cin >> height;\
+\
+	\} while ( length < 0.0 || width < 0.0 || height <= 0.0);\
+\
+	asmSurfaceArea(length, width, height, sArea);\
+\
+	cout << \'93\\nThe sArea of rect prism is \'93 << sArea << endl;\
+\
+\
+\
+	return 0;\
+\}}

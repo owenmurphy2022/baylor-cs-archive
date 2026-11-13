@@ -1,0 +1,255 @@
+[Global]
+CurrentProject=CSI2334_Project.vpj
+[ProjectDates]
+CSI2334_Project.vpj=20200621024026841
+[ActiveConfig]
+CSI2334_Project.vpj=Release
+[TreeExpansion2]
+-@ CSI2334_Project.vpj
+  + Source Files
+  + Header Files
+  - Resource Files
+  + Bitmaps
+  + Other Files
+scroll:0
+[State]
+MONITOR_CONFIGS: 222
+MONITOR_CONFIG: 109 0 0 1680 1050,-2560 -675 2560 1440
+SCREEN: 1680 1050 -2121 -481 1682 1052 0 0 M 0 0 0 0 1201 657 0
+MDISTATE: 1
+AAAAAwAAAAIAAAAB2gAAAAIAMAAAAAAAAAAhAAAGjwAAA9UAAAAAAAAAFwAABo8AAAQZAAAAAuoAAAB6AAAAAvsAAAABAAAAAQAAAAD7AAAAAQAAAAEAAAAA/AAAAFcAAAAASgAyADoAOgA6AC8AVQBzAGUAcgBzAC8AbwB3AGUAbgBtAHUAcgBwAGgAeQAvAEQAZQBzAGsAdABvAHAALwBTAE4ASwAuAGUAeABlAQD/////AAEAAAAA
+STANDARD_LAYOUT: 52 1 42 5 4 M 0
+_tbdebug_exceptions_form F=384
+_tbprojects_form F=8
+_tbsymbolcalls_form F=40
+_tbfind_symbol_form F=32
+_tbclass_form F=8
+_tbdebug_breakpoints_form F=384
+_tbFTPOpen_form F=0
+_tbdebug_stack_form F=64
+_tbdeltasave_form F=0
+_tbslickc_stack_form F=8
+_tbproctree_form F=8
+_tbbaseclasses_form F=40
+_tbsymbol_props_form F=8
+_tbshell_form F=8
+_tbdebug_watches_form F=64
+_tbsearch_form F=8
+_tbcbrowser_form F=8
+_tbsymbolcallers_form F=40
+_tbregex_form F=40
+_tbunittest_form F=0
+_tbFTPClient_form F=0
+_tbbufftabs_form F=11
+_tbdebug_regs_form F=64
+_tbfind_form F=36
+_tbmessages_browser_form F=8
+_tbnotification_form F=36
+_tbsymbol_args_form F=8
+_tbfilelist_form F=44
+_tbbookmarks_form F=8
+_tbtagwin_form F=8
+_tbdebug_members_form F=64
+_tbderivedclasses_form F=40
+_tboutputwin_form F=8
+_tbannotations_browser_form F=0
+_tbopen_form F=40
+_tbtagrefs_form F=8
+_tbdebug_classes_form F=64
+_tbdebug_autovars_form F=64
+_tbdebug_locals_form F=64
+_tbdebug_threads_form F=64
+_tbdebug_memory_form F=64
+_tbclipboard_form F=44
+_tbopen_form T=0
+_tbprojects_form T=0
+_tbproctree_form T=0
+_tbsearch_form T=0
+_tboutputwin_form T=0
+AAAAAwAAAAEAAAAB2gAAAAIAMAAAAAAAAAAhAAAGjwAAA9UAAAAAAAAAFwAABo8AAAQZAAAAAesAAAK2AAAAAPsAAAACAAAAAgAAAAEAAAAA+wAAAAIAAAACAAAAAAAAAAH9AAABEwAAAAAaADoAOgA6AC8AdgBEAG8AYwBrAEEAcgBlAGEBAAAAAdsAAAAAAAL7AAAAAwAAAAMAAAAAAAAAAQAAAAL7AAAAAwAAAAMAAAAAAAAAAQAAAAL8AAAAPQAAAAAoADAAOgA6ADoAXwB0AGIAcAByAG8AagBlAGMAdABzAF8AZgBvAHIAbQEA/////wAA///////////8AAAAPQAAAAAoADAAOgA6ADoAXwB0AGIAcAByAG8AYwB0AHIAZQBlAF8AZgBvAHIAbQAA/////wAA///////////8AAAANQAAAAAgADAAOgA6ADoAXwB0AGIAbwBwAGUAbgBfAGYAbwByAG0AAP////8AAP///////////QAAAU8AAAAAGgA6ADoAOgAvAHYARABvAGMAawBBAHIAZQBhAQAAAALVAAEAAAAB+wAAAAIAAAACAAAAAAAAAAH7AAAAAgAAAAIAAAABAAAAAPwAAAApAAAAABwAOgA6ADoATQBEAEkAQQBSAEUAQQBUAEkATABFAQAAAAM2AAH9AAAAzwAAAAAaADoAOgA6AC8AdgBEAG8AYwBrAEEAcgBlAGEBAAAAASAAAAAAAAL7AAAAAgAAAAIAAAAAAAAAAfsAAAACAAAAAgAAAAAAAAAB/AAAADkAAAAAJAAwADoAOgA6AF8AdABiAHMAZQBhAHIAYwBoAF8AZgBvAHIAbQEA/////wAA///////////8AAAAPwAAAAAqADAAOgA6ADoAXwB0AGIAbwB1AHQAcAB1AHQAdwBpAG4AXwBmAG8AcgBtAAD/////AAD//////////wAAAADbAAAAAAAAAALbAAAAAAAAAAHbAAAAAAAAAAPbAAAAAAAAAAA=
+QTOOLBAR 2 0
+AAAA/wAAAAD9AAAAAAAABpAAAAO1AAAABAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAIAAAAYAE0AYQBjACAAUwB0AGEAbgBkAGEAcgBkAQAAAAD/////AAAAAAAAAAAAAAAIAEgAVABNAEwBAAADav////8AAAAAAAAAAA==
+_tbhtml_form 1
+_tbunified_form 1
+APP_LAYOUT: 52 1 42 5 4 M 0
+_tbdebug_exceptions_form F=384
+_tbprojects_form F=8
+_tbsymbolcalls_form F=40
+_tbfind_symbol_form F=32
+_tbclass_form F=8
+_tbdebug_breakpoints_form F=384
+_tbFTPOpen_form F=0
+_tbdebug_stack_form F=64
+_tbdeltasave_form F=0
+_tbslickc_stack_form F=8
+_tbproctree_form F=8
+_tbbaseclasses_form F=40
+_tbsymbol_props_form F=8
+_tbshell_form F=8
+_tbdebug_watches_form F=64
+_tbsearch_form F=8
+_tbcbrowser_form F=8
+_tbsymbolcallers_form F=40
+_tbregex_form F=40
+_tbunittest_form F=0
+_tbFTPClient_form F=0
+_tbbufftabs_form F=11
+_tbdebug_regs_form F=64
+_tbfind_form F=36
+_tbmessages_browser_form F=8
+_tbnotification_form F=36
+_tbsymbol_args_form F=8
+_tbfilelist_form F=44
+_tbbookmarks_form F=8
+_tbtagwin_form F=8
+_tbdebug_members_form F=64
+_tbderivedclasses_form F=40
+_tboutputwin_form F=8
+_tbannotations_browser_form F=0
+_tbopen_form F=40
+_tbtagrefs_form F=8
+_tbdebug_classes_form F=64
+_tbdebug_autovars_form F=64
+_tbdebug_locals_form F=64
+_tbdebug_threads_form F=64
+_tbdebug_memory_form F=64
+_tbclipboard_form F=44
+_tbopen_form T=0
+_tbprojects_form T=0
+_tbproctree_form T=0
+_tbsearch_form T=0
+_tboutputwin_form T=0
+AAAAAwAAAAEAAAAB2gAAAAIAMAAAAAAAAAAhAAAGjwAAA9UAAAAAAAAAFwAABo8AAAQZAAAAAesAAAK2AAAAAPsAAAACAAAAAgAAAAEAAAAA+wAAAAIAAAACAAAAAAAAAAH9AAABEwAAAAAaADoAOgA6AC8AdgBEAG8AYwBrAEEAcgBlAGEBAAAAAdsAAAAAAAL7AAAAAwAAAAMAAAAAAAAAAQAAAAL7AAAAAwAAAAMAAAAAAAAAAQAAAAL8AAAAPQAAAAAoADAAOgA6ADoAXwB0AGIAcAByAG8AagBlAGMAdABzAF8AZgBvAHIAbQEA/////wAA///////////8AAAAPQAAAAAoADAAOgA6ADoAXwB0AGIAcAByAG8AYwB0AHIAZQBlAF8AZgBvAHIAbQAA/////wAA///////////8AAAANQAAAAAgADAAOgA6ADoAXwB0AGIAbwBwAGUAbgBfAGYAbwByAG0AAP////8AAP///////////QAAAU8AAAAAGgA6ADoAOgAvAHYARABvAGMAawBBAHIAZQBhAQAAAALVAAEAAAAB+wAAAAIAAAACAAAAAAAAAAH7AAAAAgAAAAIAAAABAAAAAPwAAAApAAAAABwAOgA6ADoATQBEAEkAQQBSAEUAQQBUAEkATABFAQAAAAM2AAH9AAAAzwAAAAAaADoAOgA6AC8AdgBEAG8AYwBrAEEAcgBlAGEBAAAAASAAAAAAAAL7AAAAAgAAAAIAAAAAAAAAAfsAAAACAAAAAgAAAAAAAAAB/AAAADkAAAAAJAAwADoAOgA6AF8AdABiAHMAZQBhAHIAYwBoAF8AZgBvAHIAbQEA/////wAA///////////8AAAAPwAAAAAqADAAOgA6ADoAXwB0AGIAbwB1AHQAcAB1AHQAdwBpAG4AXwBmAG8AcgBtAAD/////AAD//////////wAAAADbAAAAAAAAAALbAAAAAAAAAAHbAAAAAAAAAAPbAAAAAAAAAAA=
+QTOOLBAR 2 0
+AAAA/wAAAAD9AAAAAAAABpAAAAO1AAAABAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAIAAAAYAE0AYQBjACAAUwB0AGEAbgBkAGEAcgBkAQAAAAD/////AAAAAAAAAAAAAAAIAEgAVABNAEwBAAADav////8AAAAAAAAAAA==
+_tbhtml_form 1
+_tbunified_form 1
+MONITOR_CONFIG: 110 0 0 1680 1050
+SCREEN: 1680 1050 0 0 1681 1051 0 0 M 0 0 0 0 1201 657 0
+MDISTATE: 1
+AAAAAwAAAAIAAAAB2gAAAAIAMAAAAAAAAAAhAAAGjwAAA9UAAAAAAAAAFwAABo8AAAQZAAAAAuoAAAESAAAAAvsAAAACAAAAAgAAAAEAAAAA+wAAAAIAAAACAAAAAAAAAAH8AAAAiwAAAAB+ADMAOgA6ADoALwBBAHAAcABsAGkAYwBhAHQAaQBvAG4AcwAvAFMAbABpAGMAawBFAGQAaQB0AFMAdABhAG4AZABhAHIAZAAyADAAMQA5AC4AYQBwAHAALwBDAG8AbgB0AGUAbgB0AHMALwBhAHMAYwBpAGkAdABhAGIALgB1AAD/////AAD8AAAAVwAAAABKADIAOgA6ADoALwBVAHMAZQByAHMALwBvAHcAZQBuAG0AdQByAHAAaAB5AC8ARABlAHMAawB0AG8AcAAvAE8AdwBlAG4AXwBUAHkBAP////8AAQAAAAA=
+APP_LAYOUT: 52 1 42 5 4 M 0
+_tbdebug_exceptions_form F=384
+_tbprojects_form F=8
+_tbsymbolcalls_form F=40
+_tbfind_symbol_form F=32
+_tbclass_form F=8
+_tbdebug_breakpoints_form F=384
+_tbFTPOpen_form F=0
+_tbdebug_stack_form F=64
+_tbdeltasave_form F=0
+_tbslickc_stack_form F=8
+_tbproctree_form F=8
+_tbbaseclasses_form F=40
+_tbsymbol_props_form F=8
+_tbshell_form F=8
+_tbdebug_watches_form F=64
+_tbsearch_form F=8
+_tbcbrowser_form F=8
+_tbsymbolcallers_form F=40
+_tbregex_form F=40
+_tbunittest_form F=0
+_tbFTPClient_form F=0
+_tbbufftabs_form F=11
+_tbdebug_regs_form F=64
+_tbfind_form F=36
+_tbmessages_browser_form F=8
+_tbnotification_form F=36
+_tbsymbol_args_form F=8
+_tbfilelist_form F=44
+_tbbookmarks_form F=8
+_tbtagwin_form F=8
+_tbdebug_members_form F=64
+_tbderivedclasses_form F=40
+_tboutputwin_form F=8
+_tbannotations_browser_form F=0
+_tbopen_form F=40
+_tbtagrefs_form F=8
+_tbdebug_classes_form F=64
+_tbdebug_autovars_form F=64
+_tbdebug_locals_form F=64
+_tbdebug_threads_form F=64
+_tbdebug_memory_form F=64
+_tbclipboard_form F=44
+_tbopen_form T=0
+_tbproctree_form T=0
+_tbprojects_form T=0
+_tbsearch_form T=0
+_tboutputwin_form T=0
+AAAAAwAAAAEAAAAB2gAAAAIAMAAAAAAAAAAhAAAGjwAAA9UAAAAAAAAAFwAABo8AAAQZAAAAAesAAAK2AAAAAPsAAAACAAAAAgAAAAEAAAAA+wAAAAIAAAACAAAAAAAAAAH9AAABEwAAAAAaADoAOgA6AC8AdgBEAG8AYwBrAEEAcgBlAGEBAAAAAdsAAAAAAAL7AAAAAwAAAAMAAAAAAAAAAQAAAAL7AAAAAwAAAAMAAAAAAAAAAQAAAAL8AAAAPQAAAAAoADAAOgA6ADoAXwB0AGIAcAByAG8AagBlAGMAdABzAF8AZgBvAHIAbQEA/////wAA///////////8AAAAPQAAAAAoADAAOgA6ADoAXwB0AGIAcAByAG8AYwB0AHIAZQBlAF8AZgBvAHIAbQAA/////wAA///////////8AAAANQAAAAAgADAAOgA6ADoAXwB0AGIAbwBwAGUAbgBfAGYAbwByAG0AAP////8AAP///////////QAAAU8AAAAAGgA6ADoAOgAvAHYARABvAGMAawBBAHIAZQBhAQAAAALVAAEAAAAB+wAAAAIAAAACAAAAAAAAAAH7AAAAAgAAAAIAAAABAAAAAPwAAAApAAAAABwAOgA6ADoATQBEAEkAQQBSAEUAQQBUAEkATABFAQAAAAM2AAH9AAAAzwAAAAAaADoAOgA6AC8AdgBEAG8AYwBrAEEAcgBlAGEBAAAAASAAAAAAAAL7AAAAAgAAAAIAAAABAAAAAPsAAAACAAAAAgAAAAAAAAAB/AAAADkAAAAAJAAwADoAOgA6AF8AdABiAHMAZQBhAHIAYwBoAF8AZgBvAHIAbQAA/////wAA///////////8AAAAPwAAAAAqADAAOgA6ADoAXwB0AGIAbwB1AHQAcAB1AHQAdwBpAG4AXwBmAG8AcgBtAQD/////AAD//////////wAAAADbAAAAAAAAAALbAAAAAAAAAAHbAAAAAAAAAAPbAAAAAAAAAAA=
+QTOOLBAR 2 0
+AAAA/wAAAAD9AAAAAAAABpAAAAO1AAAABAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAIAAAAYAE0AYQBjACAAUwB0AGEAbgBkAGEAcgBkAQAAAAD/////AAAAAAAAAAAAAAAIAEgAVABNAEwBAAADav////8AAAAAAAAAAA==
+_tbhtml_form 1
+_tbunified_form 1
+
+STANDARD_LAYOUT: 52 1 42 5 4 M 0
+_tbdebug_exceptions_form F=384
+_tbprojects_form F=8
+_tbsymbolcalls_form F=40
+_tbfind_symbol_form F=32
+_tbclass_form F=8
+_tbdebug_breakpoints_form F=384
+_tbFTPOpen_form F=0
+_tbdebug_stack_form F=64
+_tbdeltasave_form F=0
+_tbslickc_stack_form F=8
+_tbproctree_form F=8
+_tbbaseclasses_form F=40
+_tbsymbol_props_form F=8
+_tbshell_form F=8
+_tbdebug_watches_form F=64
+_tbsearch_form F=8
+_tbcbrowser_form F=8
+_tbsymbolcallers_form F=40
+_tbregex_form F=40
+_tbunittest_form F=0
+_tbFTPClient_form F=0
+_tbbufftabs_form F=11
+_tbdebug_regs_form F=64
+_tbfind_form F=36
+_tbmessages_browser_form F=8
+_tbnotification_form F=36
+_tbsymbol_args_form F=8
+_tbfilelist_form F=44
+_tbbookmarks_form F=8
+_tbtagwin_form F=8
+_tbdebug_members_form F=64
+_tbderivedclasses_form F=40
+_tboutputwin_form F=8
+_tbannotations_browser_form F=0
+_tbopen_form F=40
+_tbtagrefs_form F=8
+_tbdebug_classes_form F=64
+_tbdebug_autovars_form F=64
+_tbdebug_locals_form F=64
+_tbdebug_threads_form F=64
+_tbdebug_memory_form F=64
+_tbclipboard_form F=44
+_tbopen_form T=0
+_tbproctree_form T=0
+_tbprojects_form T=0
+_tbsearch_form T=0
+_tboutputwin_form T=0
+AAAAAwAAAAEAAAAB2gAAAAIAMAAAAAAAAAAhAAAGjwAAA9UAAAAAAAAAFwAABo8AAAQZAAAAAesAAAK2AAAAAPsAAAACAAAAAgAAAAEAAAAA+wAAAAIAAAACAAAAAAAAAAH9AAABEwAAAAAaADoAOgA6AC8AdgBEAG8AYwBrAEEAcgBlAGEBAAAAAdsAAAAAAAL7AAAAAwAAAAMAAAAAAAAAAQAAAAL7AAAAAwAAAAMAAAAAAAAAAQAAAAL8AAAAPQAAAAAoADAAOgA6ADoAXwB0AGIAcAByAG8AagBlAGMAdABzAF8AZgBvAHIAbQEA/////wAA///////////8AAAAPQAAAAAoADAAOgA6ADoAXwB0AGIAcAByAG8AYwB0AHIAZQBlAF8AZgBvAHIAbQAA/////wAA///////////8AAAANQAAAAAgADAAOgA6ADoAXwB0AGIAbwBwAGUAbgBfAGYAbwByAG0AAP////8AAP///////////QAAAU8AAAAAGgA6ADoAOgAvAHYARABvAGMAawBBAHIAZQBhAQAAAALVAAEAAAAB+wAAAAIAAAACAAAAAAAAAAH7AAAAAgAAAAIAAAABAAAAAPwAAAApAAAAABwAOgA6ADoATQBEAEkAQQBSAEUAQQBUAEkATABFAQAAAAM2AAH9AAAAzwAAAAAaADoAOgA6AC8AdgBEAG8AYwBrAEEAcgBlAGEBAAAAASAAAAAAAAL7AAAAAgAAAAIAAAABAAAAAPsAAAACAAAAAgAAAAAAAAAB/AAAADkAAAAAJAAwADoAOgA6AF8AdABiAHMAZQBhAHIAYwBoAF8AZgBvAHIAbQAA/////wAA///////////8AAAAPwAAAAAqADAAOgA6ADoAXwB0AGIAbwB1AHQAcAB1AHQAdwBpAG4AXwBmAG8AcgBtAQD/////AAD//////////wAAAADbAAAAAAAAAALbAAAAAAAAAAHbAAAAAAAAAAPbAAAAAAAAAAA=
+QTOOLBAR 2 0
+AAAA/wAAAAD9AAAAAAAABpAAAAO1AAAABAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAIAAAAYAE0AYQBjACAAUwB0AGEAbgBkAGEAcgBkAQAAAAD/////AAAAAAAAAAAAAAAIAEgAVABNAEwBAAADav////8AAAAAAAAAAA==
+_tbhtml_form 1
+_tbunified_form 1
+END_MONITOR_CONFIGS:
+CWD: ../../../../../Desktop
+BUFFER: BN="../../../../SNK.exe"""""
+BI: MA=1 74 1  TABS= WWS=9 IWT= ST=8 IN=0 BW=0 US=32000 RO=0 SE=1 SN=0 BIN=0 MN=	HM=1 MF=33554432 TL=0 MLL=0 ASE=0 LNL=1 LCF=6 CAPS=0 E=70 ESBU2=-1 CL="" SC="" SCE= SCU= ALM=0 FWRM=0 HMRE=0 HMRBW=0 SPCWT= SWF=2 SM= STAT=
+VIEW: LN=.0 CL=1 LE=0 CX=47 CY=0 WI=5 BI=1 HT=0 HN=1 HF=0 HC=4 HB=4
+WINDOW: 1 22 1199 634 0 0 N  WF=0 WT=2 ",,," DID=0 MI="*,,,"
+BUFFER: BN="../../../../SNK.exe"""""
+VIEW: LN=.166 CL=314 LE=0 CX=0 CY=0 WI=42 BI=1 HT=6144 HN=1 HF=1 HC=4 HB=4
+MDISTATE: 1
+AAAAAwAAAAIAAAAB2gAAAAIAMAAAAAAAAAAhAAAGjwAAA9UAAAAAAAAAFwAABo8AAAQZAAAAAuoAAAB6AAAAAvsAAAABAAAAAQAAAAD7AAAAAQAAAAEAAAAA/AAAAFcAAAAASgAyADoAOgA6AC8AVQBzAGUAcgBzAC8AbwB3AGUAbgBtAHUAcgBwAGgAeQAvAEQAZQBzAGsAdABvAHAALwBTAE4ASwAuAGUAeABlAQD/////AAEAAAAA
+FILEHIST: 2
+../../../../Owen_Ty
+../../../../SNK.exe
+ALLFILEHIST: 3
+../../../../SNK.exe
+../../../../Owen_Ty
+/Applications/SlickEditStandard2019.app/Contents/asciitab.u
+TBCLASS: 0 0

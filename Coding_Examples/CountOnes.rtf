@@ -1,0 +1,101 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2513
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww10800\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 void __declspec(naked) asmCountOnes(short, short&)\
+\{\
+	__asm\
+	\{\
+	START:\
+		push 	ebp	\
+		mov	ebp, esp\
+		push 	eax\
+		push 	ebx\
+		pushfd\
+		\
+		mov	bx,[ebp+8]		// move vlaue to scratch\
+		sub	ax, ax			// init count1 to 0\
+\
+	TOP:\
+		cmp	bx, 0			// cmp val to 0\
+		je	DONE			// if val = 0, were done\
+		shr	bx, 1			// shift val to right by 1\
+		jnc	TOP			// if bit shifteed out is 0 goto NEXT	\
+		inc	ax			// else increment count1\
+		jmp	TOP			// check value again\
+	DONE:\
+		mov	ebx,[ebp+12]		// est ptr to count1\
+		mov	[ebx], ax		// store count in memory\
+		popfd				// restore Eflags\
+		pop	ebx\
+		pop	eax\
+		mov 	esp, ebp\
+		pop	ebp\
+		ret\
+		\
+\
+	\}\
+\
+\}\
+\
+\
+\
+\
+\
+Int main () \{\
+	\
+	short value;		// value input by user\
+	short count1;		// number of ones in binary version\
+	\
+	cout << \'93Please enter a 16-bit value: \'93;\
+	cin >> value;\
+\
+	asmCountOnes(value count1);\
+\
+	cout << \'93The number of 1\'92s in your 16-bit value was \'93 << count1 << endl;\
+\
+	return 0;\
+\}\
+\
+\
+\
+\
+short __declspec(naked) asmCountOnes(short)\
+\{\
+	__asm\
+	\{\
+	START:\
+		push 	ebp	\
+		mov	ebp, esp\
+		push 	ebx\
+		pushfd\
+		\
+		mov	ax,[ebp+8]		// move vlaue to scratch\
+		sub	bx, bx			// init count1 to 0\
+\
+	TOP:\
+		cmp	ax, 0			// cmp val to 0\
+		je	DONE			// if val = 0, were done\
+		shr	ax, 1			// shift val to right by 1\
+		jnc	TOP			// if bit shifted out is 0 goto NEXT	\
+		inc	bx			// else increment count1\
+		jmp	TOP			// check value again\
+\
+	DONE:\
+		movsx	eax, bx\
+\
+		popfd				// restore Eflags\
+		pop	ebx\
+		pop	eax\
+		mov 	esp, ebp\
+		pop	ebp\
+		ret\
+		\
+\
+	\}\
+\
+\}\
+}
