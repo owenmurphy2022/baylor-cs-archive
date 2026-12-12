@@ -1,0 +1,240 @@
+\documentclass[UTF8]{article}
+
+\usepackage[left=1in, right=1in, bottom=1in, top=1in]{geometry}
+\usepackage{amsmath} %align*
+\usepackage{amssymb} % blacksquare
+\usepackage{lipsum}
+\usepackage{pgf}
+\usepackage[absolute, overlay]{textpos}
+\usepackage{enumitem}
+\usepackage{multirow} % multirow
+\usepackage{xcolor}
+\usepackage{listings}
+
+\usepackage{pdflscape}
+\usepackage{color}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{beramono}
+\usepackage{graphicx}
+\usepackage{lmodern}
+\usepackage[affil-it]{authblk} 
+\usepackage{etoolbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows,decorations.pathmorphing,backgrounds,positioning,fit,shapes.geometric}
+\usetikzlibrary{positioning}
+\usepackage{mathabx}
+\usepackage{fixltx2e}
+\usepackage{makecell} % \thead
+\usepackage{pdfpages}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{fancyhdr}
+\usepackage[normalem]{ulem} % \sout()
+
+\makeatletter
+\lst@InstallKeywords k{attributes}{attributestyle}\slshape{attributestyle}{}ld
+\makeatother
+
+\definecolor{alizarin}{rgb}{0.82, 0.1, 0.26}
+
+\lstset{language=C++,
+	        frame = tblr,
+	        tabsize = 4,
+	        numbers = left,
+                keywordstyle=\color{blue},
+                stringstyle=\color{red},
+                commentstyle=\color{gray},
+                %morecomment=[l][\color{magenta}]{\#}
+                moreattributes={Graph, vertex, n, visited, i, edge, numberEdgesSoFar}, % etc...
+                attributestyle = \bfseries\color{alizarin}, % (for instance)
+}
+
+
+
+
+\setlength{\TPHorizModule}{1.0 pt}
+\textblockorigin{\paperwidth}{0.0 pt}
+%% set the origin used by 'textpos' to be top right corner of page
+
+\title{Homework 10.1}
+\date{}
+\author{}
+
+
+\begin{document}
+\pgfmathwidth{"top right corner at page \thepage"}
+%% the width of text is stored in '\pgfmathresult'
+\begin{textblock}{\pgfmathresult}[1, -.5](0, 0)
+	%% value of '\pgfmathresult' is used to set the width of text block
+	%% '[1, 0]' sets the anchor point of text block to be its top right corner
+	%% '(0, 0)' sets the anchor point right at the origin which is set by '\textblockorigin' in the preamble
+	\noindent
+	Owen Murphy \\
+	CSI 3344 \\
+	HW 10.1 \\
+	November 6, 2020
+\end{textblock}
+\pagenumbering{gobble}
+\maketitle
+\noindent
+
+\section*{Exercise 5.3}
+
+\textit{Description:} Is there an edge you can remove from \textit{G} while still leaving \textit{G} connected? \\ \\
+\textit{Input:} A connected, undirected graph \textit{G}. \\
+\textit{Output:} True if there is an edge such that it can be removed while leaving \textit{G} connected, otherwise, false. \\ \\
+\begin{lstlisting}
+/*
+this function takes in a graph and its edges and explores the each edge.
+If the number of edges visited "numberEdgesSoFar" is equal to the 
+number of vertices or exceeds it, then it returns true, else it returns false
+
+parameters:
+	graph: 	connected, undirected graph
+	s: 		start vertex (this can be from anywhere because of the 
+				undirectedness of the edges
+
+return:
+	True if there is an edge that can be taken out while keeping graph
+	connected. Otherwise, it returns false, 
+*/
+bool findIfNotTree(Graph graph, vertex s) {
+
+	int n = number nodes in graph;
+	
+	bool *visited = new bool[n];
+	for (int i = 0; i < n; i++) {
+		visited[i] = false;
+	}
+	
+	// mark start vertex x as explored (i.e. visited)
+	visited[s] = true;
+	
+	int numberEdgesSoFar = 0;	// stores number edges visited
+	while (edge(u, v), with u explored and v unexplored exists) {
+	
+		// mark v as explored
+		visited[v] = true;
+		
+		numberEdgesSoFar++;
+		
+		if (numberEdgesSoFar == n || numberEdgesSoFar > n) {
+			return true;
+		}
+	}
+	
+	return false;
+}
+	
+\end{lstlisting}	
+The original question is if there is an edge in the graph $G$ such that we can remove an edge while still keeping the graph connected. A tree with n nodes in a graph is a connected graph with n - 1 edges. Thus, all we have to do is count the number of edges in the graph and we reach n edges, we know we can remove an edge and stop, leaving n - 1 edges in the graph while still keeping it connected. This is precisely what the above algorithm is doing. In addition there is a guarantee at lines 35-36 that if the number edges of we have read so far is equal to the $|V|$, it will return true and stop looping. Thus, this algorithm has a running time of $O(|V|). $ \\ \\
+
+\section*{Exercise 5.5}
+
+(a) Given:\\
+%\begin{tikzpicture}[shorten >=1pt, auto, node distance=3cm, ultra thick,
+  % node_style/.style={circle,draw=blue,fill=blue!20!,font=\sffamily\Large\bfseries},
+   %edge_style/.style={draw=black, ultra thick}]
+\begin{tikzpicture}[auto, node distance=3cm, every loop/.style={},
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries},
+                    edge_style/.style={draw=black, ultra thick, pos=0.7}]
+
+	\node[main node] (1) {1};
+	\node[main node] (3) [below right of=1] {3};
+	\node[main node] (2) [above right of=1] {2};
+	\node[main node] (4) [right of=3] {4};
+	\node[main node] (5) [right of=2] {5};
+	\node[main node] (6) [below right of=5] {6};
+	
+	%\tikzset{every edge/.style={pos=0.8}}
+	\draw[edge_style] (1) edge node{9} (2);
+	\draw[edge_style] (1) edge node{1} (3);
+	\draw[edge_style] (2) edge node{8} (3);
+	\draw[edge_style] (2) edge node{2} (4);
+	\draw[edge_style] (2) edge node{1} (5);
+	\draw[edge_style] (4) edge node{11} (3);
+	\draw[edge_style] (5) edge node{12} (3);
+	\draw[edge_style] (5) edge node{2} (4);
+	\draw[edge_style] (5) edge node{3} (6);
+	\draw[edge_style] (4) edge node{4} (6);
+	
+\end{tikzpicture}
+\\ \\
+A minimum spanning tree could be: \\ \\
+\begin{tikzpicture}[auto, node distance=3cm, every loop/.style={},
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries},
+                    edge_style/.style={draw=black, ultra thick, pos=0.7}]
+
+	\node[main node] (1) {1};
+	\node[main node] (3) [below right of=1] {3};
+	\node[main node] (2) [above right of=1] {2};
+	\node[main node] (4) [right of=3] {4};
+	\node[main node] (5) [right of=2] {5};
+	\node[main node] (6) [below right of=5] {6};
+	
+	\draw[edge_style] (1) edge node{1} (3);
+	\draw[edge_style] (2) edge node{8} (3);
+	\draw[edge_style] (2) edge node{2} (4);
+	\draw[edge_style] (2) edge node{1} (5);
+	\draw[edge_style] (5) edge node{3} (6);
+	
+\end{tikzpicture}
+\\ \\ 
+Perform $w'_{e} = w_{e} + 1$ and we get the following graph:
+\\ \\
+
+\begin{tikzpicture}[auto, node distance=3cm, every loop/.style={},
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries},
+                    edge_style/.style={draw=black, ultra thick, pos=0.7}]
+
+	\node[main node] (1) {1};
+	\node[main node] (3) [below right of=1] {3};
+	\node[main node] (2) [above right of=1] {2};
+	\node[main node] (4) [right of=3] {4};
+	\node[main node] (5) [right of=2] {5};
+	\node[main node] (6) [below right of=5] {6};
+	
+	%\tikzset{every edge/.style={pos=0.8}}
+	\draw[edge_style] (1) edge node{10} (2);
+	\draw[edge_style] (1) edge node{2} (3);
+	\draw[edge_style] (2) edge node{9} (3);
+	\draw[edge_style] (2) edge node{3} (4);
+	\draw[edge_style] (2) edge node{2} (5);
+	\draw[edge_style] (4) edge node{12} (3);
+	\draw[edge_style] (5) edge node{13} (3);
+	\draw[edge_style] (5) edge node{3} (4);
+	\draw[edge_style] (5) edge node{4} (6);
+	\draw[edge_style] (4) edge node{5} (6);
+	
+\end{tikzpicture}
+\\ \\
+A minimum spanning tree from this could look like:
+\\ \\
+\begin{tikzpicture}[auto, node distance=3cm, every loop/.style={},
+                    thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries},
+                    edge_style/.style={draw=black, ultra thick, pos=0.7}]
+
+	\node[main node] (1) {1};
+	\node[main node] (3) [below right of=1] {3};
+	\node[main node] (2) [above right of=1] {2};
+	\node[main node] (4) [right of=3] {4};
+	\node[main node] (5) [right of=2] {5};
+	\node[main node] (6) [below right of=5] {6};
+	
+	\draw[edge_style] (1) edge node{2} (3);
+	\draw[edge_style] (2) edge node{9} (3);
+	\draw[edge_style] (2) edge node{2} (5);
+	\draw[edge_style] (5) edge node{3} (4);
+	\draw[edge_style] (5) edge node{4} (6);
+	
+\end{tikzpicture}
+\\ \\
+Clearly, these are not the same, thus we can conclude that the minimum spanning tree can indeed change
+\\ \\ \\
+(b) The shortest path will change. Take for example, we have 3 nodes in a graph $G$, call them, $a, b, c, \text{ and } d.$ Suppose there exists edge $a$ to $b$ with weight 0, edge $b$ to $c$ with weight 0, edge $c$ to $d$ with weight 0, and edge $a$ to $d$ with weight 1. The clear shortest path is $a \rightarrow b \rightarrow c \rightarrow d$ with a total weight of 0. Now add one to all the edges and we can see that the shortest path is now $a \rightarrow d$, which is different from the original shortest path.
+
+
+\includepdf[pages=-]{FindingAnMST.pdf}
+
+
+\end{document}

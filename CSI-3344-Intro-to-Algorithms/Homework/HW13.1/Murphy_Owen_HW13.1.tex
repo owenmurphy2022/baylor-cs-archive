@@ -1,0 +1,263 @@
+\documentclass[12pt, letterpaper]{article}
+
+\usepackage[utf8]{inputenc} % input encoding
+\usepackage[left=1in, right=1in, bottom=1in, top=1in]{geometry}
+\usepackage{hyperref} %href, table of contents
+\usepackage{xcolor} %\textcolor{}
+\usepackage{listings} % typeset programs, 
+
+\makeatletter
+\lst@InstallKeywords k{attributes}{attributestyle}\slshape{attributestyle}{}ld
+\makeatother
+
+\definecolor{alizarin}{rgb}{0.82, 0.1, 0.26}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{bluekeywords}{rgb}{0,0,1}
+\definecolor{redstrings}{rgb}{0.64,0.08,0.08}
+\definecolor{moreattributes}{rgb}{157,0,255}
+
+\lstset{
+	language=c++,
+	commentstyle=\color{codegray},
+	keywordstyle=\color{bluekeywords},
+	morekeywords={string},
+	stringstyle=\color{redstrings},
+	numbers=left,
+	frame=single,
+	tabsize = 4,
+	moreattributes={curHotel, totalMileage, max_val, max_current,
+	curMileage, hotels, lengthOfLongestPalindrome, palindrome, diff}, % etc...
+	attributestyle = \bfseries\color{moreattributes}, % (for instance)
+}
+
+\lstset{literate=%set color numbers
+    {0}{{{\color{orange}0}}}1
+    {1}{{{\color{orange}1}}}1
+    {2}{{{\color{orange}2}}}1
+    {3}{{{\color{orange}3}}}1
+    {4}{{{\color{orange}4}}}1
+    {5}{{{\color{orange}5}}}1
+    {6}{{{\color{orange}6}}}1
+    {7}{{{\color{orange}7}}}1
+    {8}{{{\color{orange}8}}}1
+    {9}{{{\color{orange}9}}}1
+}
+
+% setting up the link colors
+\hypersetup{
+	colorlinks,
+	citecolor=black,
+	filecolor=black,
+	linkcolor=black,
+	urlcolor=black
+}
+
+\title{%
+	Practice Dynamic Programming \\
+	\large HW 13.1}
+\author{Owen Murphy}
+\date{November 30, 2020}
+
+% end of preamble
+\begin{document}
+
+\begin{titlepage}
+	\clearpage\maketitle
+	\thispagestyle{empty}
+	
+	\begin{abstract}
+		This is homework for CSI 3344 that answers the exercises given in the homework description
+	\end{abstract}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+\section{Chapter 6}
+
+\subsection{Exercise 6.1} 
+\indent \indent $Input:$ A list of numbers, $a_1, \dots, a_n$. \\
+\indent $Output:$ The contiguous subsequence of maximum sum (a subsequence of length zero has sum zero). \\ 
+\begin{lstlisting}
+/*
+* this method find the maximum sum subarray of the given array
+*
+* parameters:
+*	double *array: input, the list of numbers
+* 	int n: length of the array
+*
+* returns:
+*	double representing the maximum sum of the array
+*/
+double Kadanes(double *array, int n) {
+	double max_val, max_current;
+	
+	if (n == 0) { return 0; }
+	
+	max_val = max_current = array[0];
+	
+	for (int i = 0; i < n; i++) {
+		max_current = max{(max_current + array[i]), (array[i])};
+		if (max_current > max_val) { max_val = max_current; }
+	}
+	
+	return max_val;
+}
+\end{lstlisting}
+There is one for loop and it runs from 0 up to (and excluding) n, thus, runtime if $O(n)$
+
+\newpage
+\subsection{Exercise 6.2}
+\indent \indent $Input:$ A list of mileposts, $a_1, \dots, a_n$. \\
+\indent $Output:$ Optimal sequence of hotels to stop at \\ 
+\begin{lstlisting}
+/*
+* find the sequence of hotels to stop at 
+*
+* parameters:
+* 	int *mileposts: the mileposts of each hotel in given order
+*	int n: total number of mileposts
+*
+* returns:
+	vector<int>: hotel sequence to stop at
+*/
+vector<int> findOptimalSequenceHotels(int *mileposts, int n) {
+	vector<int> hotels;
+	int curHotel = 0;
+	int totalMileage = 0;
+	int curMileage = 0;
+	
+	// if no hotels, then we are not going or stopping
+	if (n == 0) { return hotels; } 
+	
+	// if only one hotel, then we end at the end hotel
+	if (n == 1) { 
+		hotels.push_back(mileposts[n - 1]);
+		return hotels; 
+	}
+	
+	do {
+		// find a hotel that is  up to equal to our 200 
+		// mile limit per day
+		while ((mileposts[curHotel] - totalMileage) <= 200) {
+			curMileage += mileposts[curHotel++];
+		}
+		
+		// we have gone one past the hotel we want to stop at
+		// thus, go back to it
+		curHotel--;
+		
+		if (curHotel > n) { hotels.push_back(mileposts[n - 1]); } 
+		
+		else {
+			hotels.push_back(mileposts[curHotel]);
+			totalMileage += curMileage;
+		}
+	
+	} while (curHotel < n);
+	
+	return hotels;
+}
+\end{lstlisting}
+\newpage
+\subsection{Exercise 6.7}
+\indent \indent $Input:$ a sequence of letters, $x_1, \dots, x_n$. \\
+\indent $Output:$ length of longest palindrome \\ 
+\begin{lstlisting}
+/*
+* this method finds the length of the longest palindrome 
+* given the string passed in
+*
+* parameters:
+* 	string str: string to be checked if contains palindrome
+*
+* returns:
+* 	integer representing length of the longest 
+* 	palindrome found in the string
+*/
+int findLongestPalindrome(string str) {
+
+	if (str.length() == 0) { return 0; } 
+	if (str.length() == 1) { return 1; }
+
+	// initialize 2D array named palindrome
+	// # rows = # cols = str.length
+	int lengthOfLongestPalindrome = 1;
+	
+	// initialize upper-right to -1
+	palindrome[0][str.length() - 1] = -1;
+	
+	for (int j = 0, i = 0; j < str.length(); j++, i++) {
+		palindrome[j][i] = 1; // one letter is a palindrome
+		if (i + 1 < str.length() && str.at(i + 1) == str.at(j)) {
+			palindrome[j][i + 1] = 1;
+			lengthOfLongestPalindrome = 2;
+		} else if (i + 1 < str.length()) { 
+			palindrome[j][i + 1] = 0; 
+		}
+	}
+	
+	int diff = 2;
+	while (palindrome[0][str.length() - 1] == -1) {
+	
+		for (int i = diff, j = 0; i != str.length(); j++, i++) {
+			if (str.at(i) == str.at(j) 
+				&& palindrome[j + 1][i - 1] == 1) {
+				
+				palindrome[j][i] = 1;
+				
+				if (i - j > lengthOfLongestPalindrome) {
+					lengthOfLongestPalindrome = i - j;
+				}
+				
+			} else { palindrome[j][i] = 0; }
+		}
+		diff++;
+	}
+	return lengthOfLongestPalindrome;
+}
+\end{lstlisting}
+There is one for loop going accross diagonally and the 2nd for loop goes through the top right portion of the 
+2D array. Thus, the runtime is $O(n^2)$
+
+\newpage
+\subsection{Exercise 6.17}
+\indent \indent $Input:$ denominations $x_1, \dots, x_n; v$. \\
+\indent $Output:$ true if possible to make change for v using denoms \\ 
+\begin{lstlisting}
+/*
+* method finds if given denomination is able to satisfy
+* the change amount
+*
+* parameters:
+* 	int *x: array of denominations
+*	int n: number of denoms
+*	int change: changed need to satisfy
+*
+* returns:
+*	true if able, false o.w.
+*/
+bool findIfPossible(int *x, int n, int change) {
+	bool *A = new bool[n + 1];
+	
+	// initalize all items in array -> false
+	A[0] = true;
+	
+	for (int v = 1; v <= change; v++) {
+		for (int j = 1, j <= n; j++) {
+			if (x[j] <= v) { A[v] = A[v] || A[v - x[j]]; }
+			else { A[v] = false; }
+ 		}
+	}
+	return A[change];
+}
+\end{lstlisting}
+The algorithm has and outer loop going from 1 to change (i.e. $v$) and the inner loop is going from 1 to $n$.
+Thus, by simple algorithm analysis, we multiply these variables ($v$ and $n$) to get a runtime of 
+$O(nv)$
+
+
+
+\end{document}

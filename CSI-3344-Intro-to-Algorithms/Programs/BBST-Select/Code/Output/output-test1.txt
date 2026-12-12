@@ -1,0 +1,178 @@
+1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : InOrder Traversal:
+key: 12 l - 0 r - 1
+key: 15 l - 0 r - 0
+key: 18 l - 2 r - 3
+key: 21 l - 0 r - 0
+key: 24 l - 1 r - 1
+key: 27 l - 0 r - 0
+key: 30 l - 6 r - 6
+key: 33 l - 0 r - 0
+key: 36 l - 1 r - 1
+key: 39 l - 0 r - 0
+key: 42 l - 3 r - 2
+key: 45 l - 0 r - 1
+key: 48 l - 0 r - 0
+key: 51 l - 13 r - 18
+key: 54 l - 0 r - 0
+key: 57 l - 1 r - 1
+key: 60 l - 0 r - 0
+key: 63 l - 3 r - 1
+key: 66 l - 0 r - 0
+key: 69 l - 5 r - 12
+key: 72 l - 0 r - 1
+key: 73 l - 0 r - 0
+key: 75 l - 2 r - 3
+key: 76 l - 0 r - 0
+key: 77 l - 1 r - 1
+key: 78 l - 0 r - 0
+key: 81 l - 6 r - 5
+key: 84 l - 0 r - 0
+key: 87 l - 1 r - 3
+key: 90 l - 0 r - 0
+key: 93 l - 1 r - 1
+key: 96 l - 0 r - 0
+
+1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Enter value: 1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : InOrder Traversal:
+key: 12 l - 0 r - 1
+key: 15 l - 0 r - 0
+key: 18 l - 2 r - 3
+key: 21 l - 0 r - 0
+key: 24 l - 1 r - 1
+key: 27 l - 0 r - 0
+key: 30 l - 6 r - 6
+key: 33 l - 0 r - 0
+key: 36 l - 1 r - 1
+key: 39 l - 0 r - 0
+key: 42 l - 3 r - 2
+key: 45 l - 0 r - 1
+key: 48 l - 0 r - 0
+key: 51 l - 13 r - 19
+key: 54 l - 0 r - 0
+key: 57 l - 1 r - 1
+key: 60 l - 0 r - 0
+key: 63 l - 3 r - 1
+key: 66 l - 0 r - 0
+key: 69 l - 5 r - 2
+key: 72 l - 0 r - 1
+key: 73 l - 0 r - 0
+key: 75 l - 8 r - 10
+key: 76 l - 0 r - 0
+key: 77 l - 1 r - 2
+key: 78 l - 0 r - 1
+key: 80 l - 0 r - 0
+key: 81 l - 4 r - 5
+key: 84 l - 0 r - 0
+key: 87 l - 1 r - 3
+key: 90 l - 0 r - 0
+key: 93 l - 1 r - 1
+key: 96 l - 0 r - 0
+
+1 -> Insert
+2 -> InOrder Traversal
+6 -> exit
+Enter Choice : Exiting
