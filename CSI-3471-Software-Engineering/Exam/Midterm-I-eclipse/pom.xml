@@ -1,0 +1,8 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>edu.baylor.ecs.csi3471</groupId>
+  <artifactId>Practicum</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <name>Practicum</name>
+  <description>You will be handed a CSV file with 10k lines, you need to implement Swing user interface with import/export and create, read, update, delete functionality. There will be a confirmation on the removal and separate dialog on editing. You will get asked to apply a regular expression to remove part of the URL, you will need to enable sorting and filtering of table columns (null on top), there will be a footer panel with the total number of lines. The menu will have an item to open a report on some calculations. You need to be able to use Threads for report calculation and need to understand exceptions and logging to the file, e.g., log all user actions (system operations).</description>
+</project>

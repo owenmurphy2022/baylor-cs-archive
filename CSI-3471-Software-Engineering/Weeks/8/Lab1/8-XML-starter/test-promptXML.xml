@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:bookstore xmlns:ns2="bookstore">
+    <bookList>
+        <book>
+            <author>Neil Khan</author>
+            <title>The Play</title>
+            <publishDate>
+                2012-08-21T13:21:58.000Z
+             </publishDate>
+            <isbn>978-0060554736</isbn>
+        </book>
+        <book>
+        	<author>J.R.R. Tolkien</author>
+        	<title>The Lord of the Rings</title>
+        	<publishDate>
+        		1995-05-31T13:21:58.000Z
+        	</publishDate>
+        	<isbn>978-0261103252</isbn>
+        </book>
+    </bookList>
+    <location>Baylor, Waco</location>
+    <name>Baylor Bookstore</name>
+</ns2:bookstore>
