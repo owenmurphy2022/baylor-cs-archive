@@ -1,0 +1,53 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2512
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww10800\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 Program calculates the book placement score calculated like so:\
+	(4(height) - 2(thickness) + font) + 1\
+	= 2 ( 2h - t ) + f + 1\
+\
+.586\
+.MODEL FLAT\
+\
+INCLUDE io.h\
+\
+.STACK 4096\
+\
+\
+.DATA (all in BYTE)\
+P1	\'93b height\'94, 0\
+P2	\'93b thickness\'94, 0\
+P3	\'93\'94Size:\'94, 0\
+String	30 DUP (?)\
+Result	\'93book placement score is: \'93, 0\
+Score	6 DUP (?), 0\
+\
+\
+.CODE\
+_MainProc PROC\
+\
+	input 	p1, string, 30		; prompt/read height of book\
+	atow	string			; convert \
+	add 	ax, ax			; double height\
+	\
+	input	p2, string, 30		; \'85 thickness\
+	atow 	string \'85\
+	sub	bx, ax			; sub thickness from double height\
+	add	bx, bx			; double diff -> 2( 2h - t )\
+\
+	input 	p3, \'85			; size of book\
+	atow 	string\
+	add	ax, bx			; add size to accumulated result\
+	inc 	ax			; complete exp.\
+\
+	wtoa	score, ax		;  \'85\
+	output \'85\
+\
+	sub 	eax, eax		; init return code to zero \
+	ret				; return to calling code\
+\
+_MainProc ENDP\
+END}

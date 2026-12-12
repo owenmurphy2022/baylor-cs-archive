@@ -1,0 +1,213 @@
+\documentclass[UTF8]{article}
+
+\usepackage[left=1in, right=1in, bottom=1in, top=1in]{geometry}
+\usepackage{amsmath} %align*
+\usepackage{amssymb} % blacksquare
+\usepackage{lipsum}
+\usepackage{pgf}
+\usepackage[absolute, overlay]{textpos}
+\usepackage{enumitem}
+\usepackage{multirow} % multirow
+
+\setlength{\TPHorizModule}{1.0 pt}
+\textblockorigin{\paperwidth}{0.0 pt}
+%% set the origin used by 'textpos' to be top right corner of page
+
+\title{Assignment 4 Chapter 4 Exercises}
+\date{}
+\author{}
+
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{fancyhdr}
+\usepackage[normalem]{ulem} % \sout()
+
+\begin{document}
+\pgfmathwidth{"top right corner at page \thepage"}
+%% the width of text is stored in '\pgfmathresult'
+\begin{textblock}{\pgfmathresult}[1, -.5](0, 0)
+	%% value of '\pgfmathresult' is used to set the width of text block
+	%% '[1, 0]' sets the anchor point of text block to be its top right corner
+	%% '(0, 0)' sets the anchor point right at the origin which is set by '\textblockorigin' in the preamble
+	\noindent
+	Owen Murphy \\
+	CSI 2334-F1 \\
+	A4 Ch. 4 Ex. \\
+	06-12-2020
+\end{textblock}
+\pagenumbering{gobble}
+\maketitle
+\noindent
+1) For each part of this problem, assume the “before” values when the given \textbf{mov} instruction is executed. Give the requested “after” values. Remember, all values shown in registers and in memory are assumed to be in hex, unless otherwise indicated. \\ \\
+\begin{tabular} {| c | p{4cm} | p{4cm} | p{6cm} |}
+	\hline
+	& \multicolumn{1}{|c|}{\textbf{Before}} &
+   	   \multicolumn{1}{|c|}{\textbf{Instruction}}  &
+	   \multicolumn{1}{|c|}{\textbf{After}} \\
+	\hline
+	a. & EBX: 00 0A FE 59 & mov ebx, ecx & EBX: 00 00 10 12   \\ & ECX: 00 00 10 12  & & ECX: 00 00 10 12 \\ \hline
+	b. & EAX: 00 00 10 12 & mov ax, 100 & EAX: 00 00 00 64   \\ \hline
+	c. & EDX: FF AB 17 73 & mov edx, dValue & EDX: FF FF FF FF   \\ & dValue: DWORD -1  & & dValue: -1 ( or FF FF FF FFh ) \\ \hline
+	d. & AL: 7A & mov al, -16 & AL: F0\\ \hline
+	e. & EBX: 00 A4 2F 11 & mov dValue, ebx & EBX: 00 A4 2F 11 \\ & dValue: DWORD ? & & dValue: 11 2F A4 00 ( little ENDian ) \\ \hline
+\end{tabular}
+\\ \\ \\ \\
+2) Give the opcode and number of bytes of object code (including prefix bytes, were required) for each instructions in question \#1. Complete the encoding for each instruction. For any instruction requiring a ModeRM byte, show the value for each of the three fields and interpret the value of each field. Assume dValue is located at address 0000 0008h. \\ \\
+\begin{tabular} {| c | p{3cm} | c | c | l |}
+	\hline
+	& \multicolumn{1}{|c|}{\textbf{Instruction}} &
+   	   \multicolumn{1}{|c|}{\textbf{Number of Bytes}}  &
+	   \multicolumn{1}{|c|}{\textbf{Opcode}} &
+	   \multicolumn{1}{|c|}{\textbf{Complete Ending}} \\
+	\hline
+	a. & mov ebx, ecx & 2 & 8B & mode: 11 ( register - register ) \\ & & & & reg: 011 ( ebx code )\\ & & & & r/m: 001 ( ecx code ) \\ & & & & Ending: D9h  \\ \hline
+	b. & mov ax, 100 & 4 & B8 & mode: \\ & & prefix byte: 66 & & reg: \\ & & & & r/m: \\ & & & & Ending: 0064h. \\ \hline
+	c. & mov edx, dValue & 6 & 8B & mode: 00 ( direct memory ) \\ & & & & reg: 010 ( edx code ) \\ & & & & r/m: 101 ( direct memory ) \\ &&&& Ending: 15 00 00 00 08h \\ \hline
+	d. & mov al, -16 & 2 & B0 & mode: \\ &&&& reg: \\ &&&& r/m: \\ &&&& Ending: F0h \\ \hline
+	e. & mov dValue, ebx & 6 & 89 & mode: 00 ( direct memory ) \\ & & & & reg: 011( ebx code ) \\ & & & & r/m: 101 ( direct memory ) \\ &&&& Ending: 1D 00 00 00 08h \\ \hline
+\end{tabular}
+\\\ \\ \\ \\
+3) For each part of this problem, assume the “before” values when the given xchg instruction is executed. Give the requested “after” values. Remember, all values shown in registers and in memory are assumed to be in hex, unless otherwise indicated. \\ \\
+\begin{tabular} {| c | p{5cm} | p{4cm} | p{4cm} |}
+	\hline
+	& \multicolumn{1}{|c|}{\textbf{Before}} &
+   	   \multicolumn{1}{|c|}{\textbf{Instruction}}  &
+	   \multicolumn{1}{|c|}{\textbf{After}} \\
+	\hline
+	a. & ECX: 00 00 10 12 & xchg numStudents, ecx & ECX: 00 00 00 12 \\ & numStudents: DWORD 18 & & numStudents: 12 10 00 00\\ \hline
+	b. & EAX: 00 00 10 12 & xchg ah, al & EAX: 0 00 12 10 \\ \hline
+\end{tabular}
+\\\ \\ \\ \\
+4) Give the opcode and number of bytes of object code (including prefix bytes, where required) for each instruction in question \#3. Complete the encoding for each instruction. For any instruction requiring a ModeRM byte, show the value for each of the three fields and interpret the value of each field. Assume numStudents is located at address 0000 000Ch. \\ \\
+\begin{tabular} {| c | p{4cm} | c | c | l |}
+	\hline
+	& \multicolumn{1}{|c|}{\textbf{Instruction}} &
+   	   \multicolumn{1}{|c|}{\textbf{Number of Bytes}}  &
+	   \multicolumn{1}{|c|}{\textbf{Opcode}} &
+	   \multicolumn{1}{|c|}{\textbf{Complete Ending}} \\
+	\hline
+	a. & xchg numStudents, ecx & 6 & 87 & mode: 00 ( direct memory )\\ & & & & reg: 001 ( ecx code ) \\ & & & & r/m: ( direct memory ) \\ &&&& Ending: 0D 00 00 00 0Ch \\ \hline
+	b. & xchg ah, al & 2 & 86 & mode: 11 ( register - register )   \\ & & & & reg:100 ( ah code ) \\ & & & & r/m: 000 ( al code )\\  &&&& Ending: E0h \\ \hline
+\end{tabular}
+\\\ \\ \\ \\
+5) Note that xchg cannot swap two words in memory. Write a sequence of mov and/or xchg instructions to swap doublewords stored at value1 and value2. Pick instructions that give the smallest possible total number of bytes of object code. Assume that any register 32 you want to use is available. \\ \\
+sequence to swap using least number of bytes of object code is: \\ \\
+\begin{tabular} {l l l}
+	mov & eax, value1 & ; 5 bytes \\
+	xchg & eax, value2 & ; 6 bytes\\
+	mov & value1, eax & ; 5 bytes\\ \\ 
+\end {tabular}
+\\ 
+For a total of 16 bytes of object code \\ \\ \\
+6) For each instruction, give the 80x86 opcode and the total number of bytes of object code, including prefix bytes. Assume you are in 32-bit mode and that wordOp and dblOp reference a word and doubleword in data, respectively. You can check your answers by assembling the instructions in a short windows32 program. \\ \\
+\begin{tabular} {| c | p{4.5cm} | c | c |}
+	\hline
+	& \multicolumn{1}{|c|}{\textbf{Instruction}} &
+   	   \multicolumn{1}{|c|}{\textbf{Op Code}}  &
+	   \multicolumn{1}{|c|}{\textbf{Bytes of Object Code}} \\
+	\hline
+	a. & add ax, wordOp & 03 & 6 \\ \hline
+	b. & sub ebx, 10 & 83 & 3 \\ \hline
+	c. & add eax, [ebx] & 03 & 2\\ \hline
+	d. & inc ebx & 43 & 1 \\ \hline
+	e. & dec dblOp & FF & 6 \\ \hline
+	f. & neg DWORD PTR[ebx] & F7 & 2 \\ \hline
+\end{tabular}
+\newpage
+7) For each part of this problem, assume the "before" values when the given instruction is executed. Give the requested “after” values. \\ \\
+\begin{tabular} {| c | p{4cm} | l | p{4cm} |}
+	\hline
+	& \multicolumn{1}{|c|}{\textbf{Before}} &
+   	   \multicolumn{1}{|c|}{\textbf{Instruction}}  &
+	   \multicolumn{1}{|c|}{\textbf{After}} \\
+	\hline
+	a. & EBX: FF FF FE A8 & add ebx, ecx & EBX: 00 00 00 50  \\ & ECX: 00 00 01 A8  & & ECX: 00 00 01 A8 \\ &&& CF: 1 ZF: 0 SF: 0 OF: 0  \\ \hline \hline
+	b. & BX: FF E9 & sub cx, bx & BX: FF E9  \\ & CX: 01 AB  & & CX: 01 C2 \\ & & & CF: 0 ZF: 0 SF: 0 OF: 0\\ \hline
+	c. & EAX: FF FF FF 9C & sub eax, 100 & EAX: FF FF FF 38 \\ & & & CF: 1 ZF: 0 SF: 1 OF: 0 \\ \hline
+	d. & CX: 08 FF & inc cx & CX: 09 00   \\ & & & CF: ( unaffected ) \\ &&& ZF: 0 SF: 0 OF: 0 \\ \hline
+	e. & word at wordOp: 00 90 & dec wordOp & word at wordOp: 00 8F \\ & & & SF: 0 ZF: 0 \\ \hline
+	f. & word at wordOp: FE 7C & neg wordOp & word at wordOp: 01 84 \\ & & & SF: 0 ZF: 0 \\ \hline
+\end{tabular}
+\\ \\ \\ \\
+8) For each part of this problem, assume the “before” values when the given instruction is executed. Give the requested “after” values.
+ \\ \\
+ \begin{tabular} {| c | p{5cm} | p{4cm} | p{4cm} |}
+	\hline
+	& \multicolumn{1}{|c|}{\textbf{Before}} &
+   	   \multicolumn{1}{|c|}{\textbf{Instruction}}  &
+	   \multicolumn{1}{|c|}{\textbf{After}} \\
+	\hline
+	a. & EAX: FF FF FF F6 & mul ecx & EAX: overflow \\ & ECX: 00 00 00 0A & & EDX:  \\ &&& CF:  OF:\\ \hline
+	b. & AX: 00 F0 & mul ax & AX: E1 00 \\ & & & DX: 00 00 \\ & & & CF: 0 OF: 0 \\ \hline
+	c. & AL: 0C & mul bh & AX: 03 90 \\ & BH: 4C & & CF: 1 OF: 1 \\ \hline
+	d. & EAX: FF FF FF E4 & imul numStudents & EAX: 00 00 15 A8\\ & doubleword at numStudents: & & EDX: 00 00 00 00 \\  & FF FF FF 3A & &  CF: 0 OF: 0 \\ \hline
+	e. & AX: F0 & imul bx & AX: 03 20 \\ & BX: CE & & DX: 00 00 \\ & & & CF: 0 OF: 0 \\ \hline
+	f. & AX: FF 24 & imul ah & AX: FF DC \\ & & & CF: 1 OF: 1 \\ \hline
+\end{tabular}
+\\ \\ \\ \\
+9) Give the opcode and the number of bytes of object code (including prefix bytes) for each instruction in question \# 8 \\ \\
+\begin{tabular} {| c | p{4.5cm} | c | c |}
+	\hline
+	& \multicolumn{1}{|c|}{\textbf{Instruction}} &
+   	   \multicolumn{1}{|c|}{\textbf{Op Code}}  &
+	   \multicolumn{1}{|c|}{\textbf{Bytes of Object Code}} \\
+	\hline
+	a. & mul ecx & F7 & 2 \\ \hline
+	b. & mul ax & F7 & 3 \\ \hline
+	c. & mul bh & F6 & 2 \\ \hline
+	d. & imul numStudents & F6 & 6 \\ \hline
+	e. & imul bx & F7 & 3 \\ \hline
+	f. & imul ah & F6 & 2 \\ \hline
+\end{tabular}
+\\ \\ \\ \\
+10) For each part of this problem, assume the “before” values when the given instruction is executed. Give the requested “after” values.\\ \\ \\
+\begin{tabular} {| c | p{4cm} | p{5cm} | p{4cm} |}
+	\hline
+	& \multicolumn{1}{|c|}{\textbf{Before}} &
+   	   \multicolumn{1}{|c|}{\textbf{Instruction}}  &
+	   \multicolumn{1}{|c|}{\textbf{After}} \\
+	\hline
+	a. & EAX: FF FF FF F6 & imul ecx, eax & ECX: FF FF FF 9C \\ & ECX: 00 00 00 0A & & CF: 0 OF: 0 \\ \hline
+	b. & EAX: FF FF FF F0 & imul eax, 15 & EAX: FF FF FF 10  \\ & & & CF: 0 OF: 0 \\ \hline
+	c. & DX: 01 A0 & imul dx, numStudents & DX: CC 00 \\ & word at numStdents: & & CF: 0 OF: 0 \\  & FF E0 & & \\ \hline
+	d. & EAX: FF FF FF E4 & imul, eax, edx, -10 & EAX: FF FF F7 18 \\ & EDX: 00 00 00 E4 & & CF: 0 OF: 0 \\ \hline
+	e. & AX: FF F0 & imul ax, numStudents, 100 & AX: error - overflow  \\ & word at numStudents & & CF:  OF: \\ & 4A 10 & &  \\ \hline
+	f. & EAX: FF FF FF 24 & imul ebx, eax, 10 & EBX: FF FF F7 68 \\ & EBX: 0A 12 8B DE & & CF: 0 OF: 0 \\ \hline
+\end{tabular}
+\\ \\ \\ \\
+11) The 80x86 architecture has distinct instructions for multiplication of signed and unsigned numbers. It does not have separate instructions for addition of signed and unsigned numbers. Why are different instructions needed for multiplication but not for addition? \\ \\
+The 2's complement representation of signed numbers was chosen so that the same hardware can add signed and unsigned numbers. However, rules of sign must be considered for signed multiplication, and the imul instructions are designed to apply these rules. \\ \\ 
+12) For each part of this problem, assume the “before” values when the given mov instruction is executed. Give the requested “after” values. Some of these instructions will cause division errors; identify such instructions. \\ \\
+\begin{tabular} {| c | p{4cm} | p{5cm} | p{4cm} |}
+	\hline
+	& \multicolumn{1}{|c|}{\textbf{Before}} &
+   	   \multicolumn{1}{|c|}{\textbf{Instruction}}  &
+	   \multicolumn{1}{|c|}{\textbf{After}} \\
+	\hline
+	a. & AX: FA 75 & idiv count & AX: FB 65\\ & byte at count: F2 & & \\ \hline
+	b. & AX: FA 75 & div Count & AX: integer overflow error \\  & byte at Count: 02 & & \\ \hline
+	c. & EDX: FF FF FF FF & idiv ecx & EDX: FF FF FF D9 \\ & EAX: FF FF FF A9 & & EAX: 00 00 00 01\\ & ECX: FF FF FF D0 & & \\ \hline
+	d. & DX: 00 00 & idiv cx & DX: 00 2A \\ & AX: 05 9A & & AX: FF E3 \\ & CX: FF D0 & & \\ \hline
+\end{tabular}
+\\ \\ \\ \\
+13) Give the opcode and number of bytes (including prefix bytes) for each instruction in Exercise 1: 
+\begin{itemize}
+	\item idiv count ( byte at count ) $->$ Opcode is F6 with 6 bytes.
+	\item div Count ( byte at count )$->$ Opcode is F6 with 6 bytes
+	\item idiv ecx $->$ Opcode is F7 with 2 bytes
+	\item idiv cx $->$ Opcode is F7 with 3 bytes ( this includes the prefix byte b/c of default 32-bit operands ) \\ \\
+\end{itemize}
+14) This section mentioned two methods of zeroing EDX prior to unsigned division, using:
+\begin{center}
+	mov edx, 0 OR sub edx, edx 
+\end{center}
+Which instructions would give more compact code? \\ \\
+\indent"sub edx, edx" would give more compact with 2 bytes of object code as opposed to "mov edx, 0" that takes 5 bytes of object code
+\\ \\ \\ \\
+\textbf{Extra Credit} \\ \\ 
+Write a program that will prompt for x and evaluate the polynomial in the obvious way. Write a second program that will evaluate the polynomial using Horner’s method. Look at the .lst files for each and compare the number of bytes of object code required for the code in both programs. \\ \\ \\ \\
+Comparing total number of bytes of object code with regards to only instructions performed ( i.e. not macros in io.h ).Version 1 with the normal polynomial evaluation takes a total of 31 bytes of object code. While version two takes 20 total bytes of object code. \\ \\
+
+
+\end{document}

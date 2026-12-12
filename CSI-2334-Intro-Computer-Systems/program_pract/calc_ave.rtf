@@ -1,0 +1,95 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2513
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww10800\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 .586\
+.MODEL FLAT\
+\
+INCLUDE io.h\
+\
+.STACK 4096\
+\
+.DATA\
+p1 		BYTE		\'93Grade1:\'94, 0\
+p2		BYTE		\'93Grade2:\'94, 0\
+p3		BYTE		\'93Grade3:\'94, 0\
+p4		BYTE		\'93Grade4:\'94, 0\
+p5		BYTE		\'93Weight1:\'94, 0\
+p6 		BYTE		\'93Weight2:\'94, 0\
+p7		BYTE		\'93Weight3:\'94, 0\
+p8 		BYTE		\'93Weight4:\'94, 0\
+string		BYTE		40 DUP (?)\
+result		BYTE		\'93Result is:\'94, 0\
+weights	BYTE		\'93Weighted sum is: \'93\
+weightSum	BYTE		11 DUP (?), \
+weightAve	BYTE		0dh, 0ah, \'93Weighted Average is: \'93\
+ave1		BYTE		11 DUP (?), \'91,\'92\
+ave2		BYTE		11 DUP (?), 0\
+\
+\
+.CODE \
+_MainProc PROC\
+	\
+	input	p1, string, 40		; prompt user for grade 1\
+	atod	string			; convert user input to numeric (eax)\
+	mov	ebx, eax		; store grade 1 in scratch (ebx)\
+\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 	input	p5, string, 40		; prompt user for weight 1\
+	atod	string			; convert user input to numeric (eax)\
+	imul 	ebx, eax		; compute first grade * weight, as weightSum\
+	mov	ecx, eax		; store weight 1 in scratch (ebx)\
+\
+	input	p2, string, 40		; prompt user for grade 2\
+	atod	string			; convert user input to numeric (eax)\
+	mov 	edx, eax		; store grade 2 in scratch (edx)\
+	\
+	input	p6, string, 40		; prompt user for weight 2\
+	atod	string			; convert user input to numeric (eax)\
+	add	ecx, eax		; add weight 2 to weight 1, as sumOfWeights\
+	imul 	edx, eax		; compute second grade * weight, as weightSum\
+	add	ebx, edx		; add 1st + 2nd grade weights, as weightSum\
+\
+\
+	input	p3, string, 40		; prompt user for grade 3\
+	atod	string			; convert user input to numeric (eax)\
+	mov 	edx, eax		; store grade 3 in scratch (edx)\
+	\
+	input	p7, string, 40		; prompt user for weight 3\
+	atod	string			; convert user input to numeric (eax)\
+	add	ecx, eax		; add weight 3 to sumOfWeights\
+	imul 	edx, eax		; compute 3rd grade * weight\
+	add	ebx, edx		; add previous value to weightSum\
+\
+	input	p4, string, 40		; prompt user for grade 4\
+	atod	string			; convert user input to numeric (eax)\
+	mov 	edx, eax		; store grade 4 in scratch (edx)\
+	\
+	input	p8, string, 40		; prompt user for weight 4\
+	atod	string			; convert user input to numeric (eax)\
+	add	ecx, eax		; add weight 4 to sumOfWeights\
+	imul 	eax, edx		; compute 3rd grade * weight\
+	add	eax, ebx		; add previous value to weightSum\
+	\
+	dtoa	weightSum, eax	; convert weightSum to ASCII, store in \'93weightSum\'94\
+	\
+	cdq				; prepare dividend\
+	div	ecx			; Q-> eax, R -> edx\
+	dtoa	ave1, eax		; store quotient \
+	\
+	imul	eax, edx, 100	; convert remainder to whole number \
+	cdq				; prepare dividend\
+	div	ecx			; cacl dec quivlent of remainder\
+	\
+	dtoa	ave2, eax		; convert remainder to ASCII, store in \'93ave2\'94\
+	output	result, weights	; dispaly results to stdout\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 	\
+	sub	eax, eax		; init return code to zero\
+	ret\
+\
+_MainProc EDNP\
+END}

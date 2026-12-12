@@ -1,0 +1,167 @@
+\documentclass[UTF8]{article}
+
+\usepackage[left=1in, right=1in, bottom=1in, top=1in]{geometry}
+\usepackage{amsmath} %align*
+\usepackage{amssymb} % blacksquare
+
+\usepackage{lipsum}
+
+
+
+\usepackage{pgf}
+\usepackage[absolute, overlay]{textpos}
+
+\setlength{\TPHorizModule}{1.0 pt}
+\textblockorigin{\paperwidth}{0.0 pt}
+%% set the origin used by 'textpos' to be top right corner of page
+
+\title{Assignment 2 Chapter 2 Exercises}
+\date{}
+\author{}
+
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{fancyhdr}
+
+\begin{document}
+
+\pgfmathwidth{"top right corner at page \thepage"}
+%% the width of text is stored in '\pgfmathresult'
+\begin{textblock}{\pgfmathresult}[1, -.5](0, 0)
+	%% value of '\pgfmathresult' is used to set the width of text block
+	%% '[1, 0]' sets the anchor point of text block to be its top right corner
+	%% '(0, 0)' sets the anchor point right at the origin which is set by '\textblockorigin' in the preamble
+
+	\noindent
+	Owen Murphy \thepage \\
+	CSI 2334-F1 \\
+	A2 Ch. 2 Ex. \\
+	06/06/2020
+\end{textblock}
+
+\pagenumbering{gobble}
+
+\vspace{5cm}
+\maketitle
+
+1) \\ \\
+\begin{tabular}{| l | l |}
+	\hline
+	RAM & ROM \\ \hline
+	Random Access Memory & Read Only Memory \\ \hline
+	memory is available to OS when power is supplied & pre-written memory stores instructions for booting computer \\ \hline
+	loses memory when power stop & retains data when off because permanently written \\ \hline
+	requires electricity & Does not require electricity \\ \hline
+\end{tabular}
+\\ \\
+When CPU power is lost, the program in memory (i.e. RAM), is terminated with all of its contents lost.
+\\ \\
+Vendors store basic system software, otherwise known as firmware, in ROM so that it cannot be altered. These programs are essential to every computer and are the very instructions that the computer uses to "boot up." Thus, after the complete manufacturing of computers, the firmware ought not be changed by anybody as it could result in a non-functional computer. Thus firmware is stored in ROM in which it can only be read from and not written to, thus, preserving the functionality of the firmware. 
+\\ \\
+2) For a 32-bit system, the maximum memory capacity in bytes is $2^{32}$ = 4,294,967,296 bytes which is about 4BG. \\ \\
+The range of addressable bytes in hex is : 0000 0000\textsubscript{16} to FFFF FFFF\textsubscript{16}. 
+\\ \\ \\
+3) add eax, sum.
+\begin{enumerate}
+	\item Instruction Fetch
+	\begin{enumerate}
+		\item Find what is on EIP, put the address on address bus, go to that location in memory, grab 2 bytes, bring back to CPU across data bus onto the control unit.
+		\item Increment EIP + 2 (Note: We will keep the + 2 's so to keep track of the times we goto memory)
+	\end{enumerate}
+	\item Instruction decode
+	\begin{enumerate}
+		\item Control unit translates that we have a stored value with a name in memory and a eax register that we are adding together and replacing contents of eax with the result 
+	\end{enumerate}
+	\item Data/operand fetch
+	\begin{enumerate}
+		\item Now, we need address of sum to get the value in memory. So, with EIP + 2, we put it on address bus, goto place in memory, retrieve the next two bytes, and bring it back on the data bus to CPU. Increment EIP +  2 + 2.
+		\item Again, take EIP + 2 + 2, put it on the address bus, retrieve next two bytes, and bring it on the data bus back to the CPU. Increment EIP + 2 + 2 + 2.
+		\item We now have the address of sum. We need value at that address now. We put that address on address bus and goto place in memory, get two bytes, and put it back on data bus to CPU. Increment EIP + 2 + 2 + 2 + 2.
+		\item Again, take the address of sum, put it on address bus, goto place in memory, retrieve next two bytes, and put it on data bus back to the CPU. Increment EIP + 2 + 2 + 2 + 2 + 2.
+		\item We now have the immediate value of sum.
+	\end{enumerate}
+	\item Instruction Execution 
+	\begin{enumerate}
+		\item In A/L unit, we add the two values eax + sum
+	\end{enumerate}
+	\item Result Return
+	\begin{enumerate}
+		\item Replace the contents of eax with the contents of "sum + eax" executed in the A/L unit.
+	\end{enumerate}
+\end{enumerate}
+This whole operation took a total of 7 rounds tips on the system bus
+\\ \\ \\
+ 4) EFLAGS, the letters in parenthesis are the mnemonics \\ \\
+ \begin{itemize}
+	\item bit 0 is the Carry Flag (CF). It is set if immediately preceding arithmetic operation resulted in a carry out beyond a fixed length, otherwise it is cleared.
+	\item bit 2 is the Parity Flag (PF). It is set if the immediately preceding arithmetic operation results in an even number of bits that are one (in binary representation). Otherwise it is cleared.
+	\item bit 6 is the Zero Flag (ZF). It is set if the immediately preceding operation results in a value of zero (hex or binary). Otherwise it is cleared
+	\item bit 7 is the Sign Flag (SF). It is set if the immediately preceding arithmetic operation is negative, otherwise it is positive and the bit will be cleared.
+	\item bit 10 is he Direction Flag (DF). It is set if the string (not sure what string) is processed from lowest to highest address. Otherwise it is cleared.
+	\item bit 11 is the Overflow Flag (OF). It is set if the immediately preceding operation resulted in signed overflow it is set. Otherwise it is cleared. 
+ \end{itemize}
+ 5) We can determine the segment of bytes increment by doing following subtraction. \\ \\
+ 00 AB AB 10 - 00 AB AB 10 = 00 00 00 02h \\ 
+ \\ \\
+ a) \hspace{.5in}
+ \begin{tabular} {| c | c |} 
+ 	\hline
+	Address& Contents \\ \hline
+	00 AB AB 0E & 10 0E \\ \hline
+	00 AB AB 10 & EC 92 \\ \hline
+	00 AB AB 12 & 3A D3 \\ \hline
+	00 AB AB 14 & 01 10 \\ \hline
+	00 AB AB 16 & FA 00 \\ \hline
+ \end{tabular}
+ \\ \\
+ b) The double word at address 00 AB AB 11h is: 01 D3 3A 92 
+ \\ \\
+ c) The byte content of 00 AB AB 14h is: 01 \\
+ The word content of byte 00 AB AB 13h is: D3 01
+ \\ \\
+6) Discuss, in detail, the use of pre-fetching and pipelining in the architecture of most current microprocessors. Make sure your discussion includes details about why there might be “stalls” in the pipeline. \\ \\
+Pre-fetching instructions is when the x86 CPU fetches instructions to be executed later while it is still executing the prior instruction. This process is a technique used for speeding up fetch operations. The use of the process is done before the operation is known to be needed, thus, it runs the risk of wasting time by fetching data that might not  be needed. Pipelining refers to when the x86 CPU starts execution of an instruction before it finishes execution of prior instructions. Meaning the processor is using different components (e.g. Control unit, A/L unit, etc.) simultaneously with different instructions. Take for example, we have 3 instructions. Instruction 1 begins its first step by using the system bus. For its second step, it uses the control unit, while instruction two uses the system bus. For instruction one's third step, it uses the Arithmetic Logic, instruction 2 is uses the control unit, and instruction 3 stars using the system bus. This is pipelining. When different processes (such as Control unit, A/L unit, system bus, etc.) are simultaneously being used by different instructions. Thus, increasing the speed of output of a computer. To finish the example, instruction one is uses register ebx, instruction two is uses the system bus, and instruction three needs to use the ebx. There is a problem, instruction three cannot use ebx until instruction one is done with it. Thus, instruction three must wait for instruction one to finish in order to use ebx. This is what is known as a "stall" in the pipeline. When an instruction is delayed in execution because it cannot a component it needs due to that component being occupied.
+ \\ \\ \\
+ 7) Table indicates EAX, instruction etc. \\ \\ 
+ \begin{tabular} { | l | l | c | c | c | c | l | } 
+ 	\hline
+	\multicolumn{1}{| c |}{\textbf{EAX Before}} & 
+	\multicolumn{1}{| c |}{\textbf{Instruction}} &
+	\multicolumn{1}{| c |}{\textbf{CF}} &
+	\multicolumn{1}{| c |}{\textbf{OF}} &
+	\multicolumn{1}{| c |}{\textbf{SF}} &
+	\multicolumn{1}{| c |}{\textbf{ZF}} &
+	\multicolumn{1}{| c |}{\textbf{EAX After}} \\ \hline
+	00 00 01 00 & add EAX, -20 & 1 & 0 & 0 & 0 & 00 00 00 EC \\ \hline
+	FF FF FF 45  & add EAX, 55 & 0 & 0 & 1 & 0 & FF FF FF 7C\\ \hline
+	00 00 00 65 & add EAX, -101 & 1 & 0 & 0 & 1 & 00 00 00 00 \\ \hline
+	FF FF FF 65 & add EAX, -65 & 1 & 0 & 1 & 0 & FF FF FF 24\\ \hline
+	FF FF FF FE & add EAX, 2 & 1 & 0 & 0 & 1 & 00 00 00 00\\ \hline
+	7F FF FF FE & add EAX, 15 & 0 & 1 & 1 & 0 & 80 00 00 0D\\ \hline
+ \end{tabular}
+ \\ \\ \\ \\
+ 8) Discuss where, in detail, the “bottleneck” is in a computer system. Explain why. What can be done to minimize the bottleneck? \\ \\
+The "bottleneck" in a computer system is the system bus. This is the process by which an instruction uses system bus to fetch address, then go back through system bus to bring back the address to the CPU. The instruction then goes again to memory via system bus to fetch maybe the address of an immediate value, then uses system bus to bring back the bytes from memory to CPU. It goes back a fourth time (because address takes 2 round trips via system bus to get full address) to get the immediate value. It does two round trips for the value via the system bus. And finally, the instruction executes and makes one last round trip via the system bus to store value in memory. This process described is used by all instructions, albeit some need less round trips. So when we have thousands of instructions that are vying for the attention of the system bus, it is viewed as a scarce resource that needs to be optimally utilized. Because of the scarcity of resources the system bus can only allocate its resources to one instruction at a time, thus, slowing down the time of executions similar to how a bottleneck slows down the flow of liquid into the bottle. In addition, when the system bus is a 32-bit length, that is the width of the bus. So, in order to retrieve a full 32 bit address, we must make two round trips across the system bus to get the full 32-bit address. This is why the term bottleneck is used. Ways to minimize the bottleneck are to keep the operands on the CPU so that we do not have to use system bus to the other additional fields such as the address or the immediate values. When we keep the operations of operands on the CPU such as the ebx or eax, we do not need to any more instructional fields beyond the opcode and the mode RM that tells us how to address the operands, effectively, only needing the system bus one time. as opposed to a potential of 7 times with operands not on the CPU.
+\\ \\ \\
+9) Discuss the differences between an interpreter, a compiler, a linker, an assembler, a debugger, and an integrated development environment (IDE). \\ \\
+An \textbf{interpreter} deciphers a source program by looking at a line of course code and following the instructions of that line. Interpreters often execute programs written in Lisp or Basic languages. \\
+A \textbf{compiler} start with source code and produces object code that is often linked, using a linker, with other object code to produce instructions that the CPU is able to read. General languages often executed by a compiler are Fortran, Cobol, C, or C++. \\
+A \textbf{linker}, as mentioned links object codes together so that the CPU has the full set of instructions to fully run a program. \\ 
+An \textbf{assembler} is similar to a compiler only that is translates low-level languages like assembly language rather than high-level languages. And because low-level code is close to what a CPU reads than high-level language, the job of an assembler is often simpler than a compiler. \\
+A \textbf{debugger} allows a programmer to control execution of a program by allowing them to step through each instruction at a time with breakpoints to pause at line. It also allow the programmer to examine contents of variables as the are declared and filled with content. A debugger is useful to find errors in a program as well as understand how a program executes. \\ 
+An \textbf{integrated development environment} uses a single interface to access an editor, a compiler, an assembler, and a linker. In addition they initiate execution of a program. In essence, and IDE basically provides all the tools a programmer needs for them to write a program and and execute it without actually having to do each step manually. 
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
+
