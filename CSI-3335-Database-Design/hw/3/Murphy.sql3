@@ -1,0 +1,32 @@
+/* Owen Murphy */
+/* Assignment 3 */
+
+/* (1) Using join predicates in the WHERE clause,find the name of all players who, in a stint, have more games at pinch runner (appearnces.G_pr) than played in the field (appearances.G_defense) in 2019.*/
+select concat(nameFirst, ' ', nameLast) as 'name' from people as P, appearances as A where P.playerid = A.playerid and A.G_pr > A.G_defense and A.yearid = 2019;
+
+/* (2) Using the JOIN operator with the ON clause, find the name of all players who, in a stint, have more games at pinch runner (appearnces.G_pr) than played in the field (appearances.G_defense) in 2019. */
+select concat(nameFirst, ' ', nameLast) as 'name' from people as P join appearances as A on (P.playerid = A.playerid) where A.G_pr > A.G_defense and A.yearid = 2019;
+
+/* (3) Using the JOIN operator with the USING clause, find the name of all players who, in a stint, have more games at pinch runner (appearnces.G_pr) than played in the field (appearances.G_defense) in 2019.*/ 
+select concat(nameFirst, ' ', nameLast) as 'name' from people join appearances as A using(playerid) where A.G_pr > A.G_defense and A.yearid = 2019;
+
+/* (4) Using the NATURAL JOIN operator, find the name of all players who, in a stint, have more games at pinch runner (appearnces.G_pr) than played in the field (appearances.G_defense) in 2019. */ 
+select concat(nameFirst, ' ', nameLast) as 'name' from people natural join appearances as A where A.G_pr > A.G_defense and A.yearid = 2019;
+
+/* (5) Find the names of teams who lost fewer games during the season than the team that won the world series that year. Include the year in the output. Limit the output to years after 2015*/ 
+select t1.name, t1.yearid from teams as t0, teams as t1 where t0.yearid = t1.yearid and t0.WSWin = 'Y' and t1.L < t0.L and t0.yearid > 2015;
+
+/* (6) Find the names of pairs of players such that the first player won the Most Valuable Player Award, but the second player played on the same team in the same year and had more home runs in a single stint than the MVP has in a single stint. Limit your results to years after 2015. Include the year and the team name in the output. */ 
+select concat(p0.nameFirst, ' ', p0.nameLast) as mvp_name, concat(p1.nameFirst, ' ', p1.nameLast) as name, t.name as 'team name', ap.yearid from awardsplayers as ap join batting as b0 using(playerid, yearid), people as p0, batting as b1, people as p1, teams as t where t.teamid = b0.teamid and b1.playerid = p1.playerid and b1.teamid = b0.teamid and b1.yearid = b0.yearid and p0.playerid = b0.playerid and ap.awardid = 'Most Valuable Player' and b1.HR > b0.HR and ap.yearid > 2015 group by mvp_name order by ap.yearid; 
+
+/* (7) Use an outer join to find the names of people who are not in the batting table, do not have a death date and who were not born in the United States. */ 
+select concat(nameFirst,' ', nameLast) as 'name' from batting right join people using(playerid) where id is null and death_date is null and birthCountry <> 'USA';
+
+/* (8) Find the name (first name concatenated with last name) of all players who had 500 or more career home runs in the American League. Include their career number of home runs. */
+select concat(nameFirst, ' ', nameLast) as name, sum(HR) as HR from batting join people using(playerid) where lgid = 'AL' group by playerid having sum(HR) > 500;
+
+/* (9) Output the name, teamid, and number of saves for every pitcher with at least 200 saves for the same team. */ 
+select concat(pe.nameFirst, ' ', pe.nameLast) as name, pi.teamid, sum(SV) as sv from pitching as pi join people as pe using(playerid) group by pi.playerid, pi.teamid having sum(SV) > 200 order by pi.playerid;
+
+/* (10) Total bases is calculated as 1B + 2* 2B + 3 * 3B + 4* HR. Find the names, team name and year of the players with the 10 most total bases in a single season for one team. Order by total bases descending. */ 
+select concat(nameFirst, ' ', nameLast) as name, b.teamid, b.yearid from batting as b, people as p where p.playerid = b.playerid group by b.playerid, b.teamid, b.yearid order by (H + 2B + 2*3B + 3*HR) desc limit 10;

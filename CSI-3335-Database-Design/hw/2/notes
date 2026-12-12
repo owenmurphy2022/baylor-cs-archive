@@ -1,0 +1,29 @@
+select playerid, yearid, count(distinct teamid) as num_team from batting where yearid = 2018 group by playerid, yearid having count(*) > 2 order by num_team ASC;
+
+
+select playerid, yearid, count(teamid) as num_team from batting where yearid = 2018 group by playerid, yearid order by num_team ASC;
+
+select playerid, yearid, count(distinct teamid) as num_team from batting where yearid = 2018 group by playerid, yearid order by num_team ASC;
+
+select playerid, yearid, stint, count(distinct teamid) as num_team from batting where yearid = 2018 group by playerid, yearid having count(*) > 2 order by num_team ASC;
+
+select count(
+
+select sum(HR) as total_HRs from batting where yearid = 1927 and teamid = 'NYA';
+
+select teamid, sum(HR) as total_HRs from batting where yearid = 1927 group by teamid;
+
+select nameFirst, nameLast from people, pitching where era = 1.12 and yearid = 1968 and people.pplayerid = ptiching.playerid;
+
+
+
+## names of all players on the detroit lions, they put all people in the batting or the appearances table
+select concact(nameFirst, ' ', nameLast) as 'name' 
+
+
+select * from teams t, appearances a where t.teamid = a.teamid and t.yearid = a.yearid and name = 'Detroit tigers' and t.yearid = 2019 limit 1 \Gi
+
+select concat(nameFirst, ' ', nameLast) as 'name' from teams t, appearances a, people p where t.teamid = a.teamid and t.yearid = a.yearid and p.playerid = a.playerid and name = 'Detroit Tigers' and t.yearid = 2019;
+
+
+find all players played from detroit tigers

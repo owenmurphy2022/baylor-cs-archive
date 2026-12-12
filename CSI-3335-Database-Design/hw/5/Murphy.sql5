@@ -1,0 +1,92 @@
+/* Owen Murphy */
+/* Assignment 5 */
+
+/* (1) Drop the table careerpitching from the baseball database. */
+DROP TABLE If EXISTS `careerpitching`;
+
+/* (2) Create a table for the career pitching stats for every player in the pitching table. The table should be called careerpitching. Include W, L, G, GS, CG, SHO, SV, IPOUTS, H. ER, HR, BB, SO, IBB, WP, HBP, BK, BFP, GF, R, SH, SF. GIDP from the pitching table and a stat to hold the number of seasons played. The table should have a primary key and a foreign key on playerid. The names of the attributes should follow the unique name assumption. */
+SET character_set_client = utf8mb4;
+CREATE TABLE `careerpitching` (
+    `pitching_ID` int(11) NOT NULL AUTO_INCREMENT,
+    `playerID` varchar(9) NOT NULL,
+    `total_seasons` smallint(8) DEFAULT NULL, 
+    `W` smallint(8) DEFAULT NULL,
+    `L` smallint(8) DEFAULT NULL,
+    `G` smallint(8) DEFAULT NULL,
+    `GS` smallint(8) DEFAULT NULL,
+    `CG` smallint(8) DEFAULT NULL,
+    `SHO` smallint(8) DEFAULT NULL,
+    `SV` smallint(8) DEFAULT NULL,
+    `IPOUTS` smallint(8) DEFAULT NULL,
+    `H` smallint(8) DEFAULT NULL,
+    `ER` smallint(8) DEFAULT NULL,
+    `HR` smallint(8) DEFAULT NULL,
+    `BB` smallint(8) DEFAULT NULL,
+    `SO` smallint(8) DEFAULT NULL,
+    `IBB` smallint(8) DEFAULT NULL,
+    `WP` smallint(8) DEFAULT NULL,
+    `HBP` smallint(8) DEFAULT NULL,
+    `BK` smallint(8) DEFAULT NULL,
+    `BFP` smallint(8) DEFAULT NULL,
+    `GF` smallint(8) DEFAULT NULL,
+    `R` smallint(8) DEFAULT NULL,
+    `SH` smallint(8) DEFAULT NULL,
+    `SF` smallint(8) DEFAULT NULL,
+    `GIDP` smallint(8) DEFAULT NULL,
+    PRIMARY KEY (`pitching_ID`),
+    UNIQUE KEY `playerID` (`playerID`),
+    CONSTRAINT `pitching_peoplefk` FOREIGN KEY (`playerID`) REFERENCES `pitching` (`playerID`)
+)   ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+/* (3) Insert a row into the career pitching table that violates your foreign key requirement. Note that your insert should fail. */
+INSERT INTO careerpitching(playerid, w) values ('yoyoyo',20000);
+
+/* (4) Insert all of the relevante data from pitching into the careerpitching table. */
+INSERT INTO careerpitching(playerid,total_seasons,w,l,g,gs,cg,sho,sv,ipouts,h,er,hr,bb,so,ibb,wp,hbp,bk,bfp,gf,r,sh,sf,gidp)
+SELECT playerid,
+COALESCE (COUNT(DISTINCT yearid), 0),
+COALESCE (SUM(w), 0),
+COALESCE (SUM(l), 0),
+COALESCE (SUM(g), 0),
+COALESCE (SUM(gs), 0),
+COALESCE (SUM(cg), 0),
+COALESCE (SUM(sho), 0),
+COALESCE (SUM(sv), 0),
+COALESCE (SUM(ipouts), 0),
+COALESCE (SUM(h), 0),
+COALESCE (SUM(er), 0),
+COALESCE (SUM(hr), 0),
+COALESCE (SUM(bb), 0),
+COALESCE (SUM(so), 0),
+COALESCE (SUM(ibb), 0),
+COALESCE (SUM(wp), 0),
+COALESCE (SUM(hbp), 0),
+COALESCE (SUM(bk), 0),
+COALESCE (SUM(bfp), 0),
+COALESCE (SUM(gf), 0),
+COALESCE (SUM(r), 0),
+COALESCE (SUM(sh), 0),
+COALESCE (SUM(sf), 0),
+COALESCE (SUM(gidp), 0)
+FROM pitching GROUP BY playerid;
+
+/* (5) Delete from the table all players with 0 IPouts. */
+DELETE FROM careerpitching WHERE ipouts = 0;
+
+/* (6) Alter the table to add a career ERA attribute. It should be a floating point number with 2 digits after the decimal. */
+ALTER TABLE careerpitching
+ADD ERA NUMERIC(5,2);
+
+
+/* (7) Update the careerpitching table to compute the career ERA, which is 9*ER/IP (remember that IPOUTS is not innings pitched). */
+UPDATE careerpitching
+SET ERA = 9*ER/(IPOUTS/3);
+
+/* (8) Create a view halloffamepitching which uses the careerpitching table to hold the career pitching stats of all players inducted into the hall of fame. Limit the stats to W, L, SV and ERA. */
+CREATE VIEW halloffamepitching as (select playerid, w, l, sv, era from careerpitching join halloffame using(playerid) where inducted = 'Y');
+
+/* (9) Using halloffamepitching, find the lowest 10 ERA of players in the hall of fame. */
+select playerid, era from halloffamepitching order by era limit 10;
+
+/* (10) Add an index on careerpitching on the career IPouts attribute. */
+CREATE INDEX key_value ON careerpitching (ipouts);

@@ -1,0 +1,9 @@
+1. The attributes are Id, playerID, awardID, yearID, lgID, tie, notes
+
+2. attribute with ability to hold more than 10 characters is awardID
+
+3. an attribute that can hold a real number is ERA from the table named 'pitching'
+
+4. all attributes which cannot be null & not part of a key in the awardsplayers table are the awardID and the yearID
+
+5. one-to-many relationship exists between the 'leagues' tables and the 'teams' table, in which the 'taams' is the "one" side of the relationship because one team can only be mapped to one league

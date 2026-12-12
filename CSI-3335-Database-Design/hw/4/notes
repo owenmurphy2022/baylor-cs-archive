@@ -1,0 +1,60 @@
+## Find the playerid, teamid and yearid of people who were players and managaers on the same team on the same year.
+select playerid, teamid, yearid from batting join managers using(playerid, teamid, yearid);
+
+## same as one above
+(select playerid, teamid, yearid from batting) intersect (select playerid, teamid, yearid from managers) (NOTE: these two are subqueries)
+## intersect ALL - keeps duplicates in all groups
+
+## rules: 
+##   (1) same number of attributes
+##   (2) corresponding attributes must be compatible types 
+
+## don't get the same thing, using intersect, we remove duplicates
+
+
+## Find the playerid, teamid, and yearid of peple who were players or managers for the Detroit Tigers in 2019
+(select playerid, t.teamid, t.yearid, 'P' as type from batting b, teams t where b.teamid = t.teamid and b.yearid and t.yearid and t.yearid = 2019 and t.name = 'Detroit Tigers') union (select playerid, t.teamid, t.yearid, 'M' as type from managers m, teams t where m.teamid = t.teamid and m.yearid = t.yearid and t.yearid = 2019 and t.name = 'Detroit Tigers')
+
+
+## Find the playerid of managers who never appeared in a baseball game as a player.
+(select plaeyrid from managers) except (select playerid from batting);
+
+## same as the one above
+select distinct playerid from managers where playerid IN (select playerid from batting)
+
+
+## Find the playerid of the pircher with the most career wins. using '=any' same as 'in' construct. '=all' is rarely used. '< > all' is same as 'not in' construct. '< > any' will always 
+select playerid, sum(w) from pitching group by playerid having sum(w) >= all (select sum(W) from pitching gropu by playerid)
+
+
+## Find the name of the pitcher with the most career wins
+
+## Find the first batting record year and the debut year for every player with the last name Trammell. Include the playerid. Note: Should be the same. a subquery in the select clause can only return one value
+select playerid, (select min(yearid) from batting b where b.playerid) as bat_year, extract(year from debut) as deb_year from people p where nameLast = 'Trammell';
+
+
+## using subqueries in the from class is a derived relation
+
+
+## Find name of pitcher with most career wins
+
+select nameLast, best.w from (select nameLast, sum(w) as w from people natural join pitching group by playerid) as best left join (select sum(w) as w from pitching group by playerid) as rest on (best.w < rest.w) where rest.id is null;
+
+
+## subset technique - 
+## output the name of every team that won a division (DivWin = 'Y') all years the Seattle Mariners won a division
+## set of years the mariners won a divisoin to be a subset of the year someone else won
+## Set A is a subset of set B
+## A - B = emptyset
+## finding all teams won a division a year the seattle mariners won a division
+select distinct t0.name from teams t0, teams t1 where t1.name = 'Seattle Mariners' and t1.divwin = 'Y' and t0.divwin = 'Y' and t1.yearid = t0.yearid;
+
+## if astros won every year mariners won then we get all teams, else we not nothing
+select name from teams where not exists ((select yearid from teams where divwin = 'Y' and name = 'Seattle Marinerss') except (select yearid from teams where divwin = 'y' and name = 'Houston Astros'))
+
+## using correlated subquery 
+select distinct name from teams t0 where not exists ((select yearid from teams t1 where divwin = 'Y' and name = 'Seattle Marinerss') except (select yearid from teams t2 where divwin = 'y' and t0.name = t2.name))
+
+
+## set cardinality approach
+select distinct name from teams t0 where (select count(distinct yearid) from teams where divwin = 'Y' and name = 'Seattle Mariners') = (select count(distinct t1.yearid) from teams t1, teams t2 where t2.yearid = t1.yearid and t2.divwin = 'Y' and t2.name = 'Seattle Mariners' and t1.divwin = 'Y' and t1.name = t0.name)

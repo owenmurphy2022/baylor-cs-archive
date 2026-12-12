@@ -1,0 +1,40 @@
+/* Owen Murphy */
+/* Assignment 4 */
+
+
+/* NOTE you might need to comment out my query #6 or just limit to 5-10 results because it does not finish with reasonable time. */
+
+/* (1) Using INTERSECTION, find the names of people who played on the World Series champions in 2017 and 2019.*/
+(select concat(nameFirst, ' ', nameLast) as name from teams as t0 join batting as b0 using(teamid, yearid), people as p where p.playerid = b0.playerid and t0.WSWin = 'Y' and t0.yearid = 2017) intersect (select concat(nameFirst, ' ', nameLast) as name from teams as t0 join batting as b0 using(teamid, yearid), people as p where p.playerid = b0.playerid and t0.WSWin = 'Y' and t0.yearid = 2019);
+
+/* (2) Use a subquery in the WHERE clause to find the names of people who played on the 2017 World Series champions and the 2019 World Series champions. Do not make assumptions about teamIDs. can use teamid as attribute. but cannot set teamid to HR */ 
+select concat(nameFirst, ' ', nameLast) as name from teams t join batting as b using(teamid, yearid), people as p where p.playerid = b.playerid and t.WSWin = 'Y' and t.yearid = 2019 and b.playerid in (select b.playerid from teams t join batting as b using(teamid, yearid) where t.WSWin = 'Y' and t.yearid = 2017);
+
+/* (3) Using a join over derived relations (i.e., sub queries in the from clause) find the names of people who played on the 2017 World Series champions and the 2019 World Series champions. Do not make assumptions about teamIDs. (i.e., only use the team name */ 
+select concat(nameFirst, ' ', nameLast) as name from (select b.playerid from teams t join batting as b using(teamid, yearid) where t.WSWin = 'Y' and t.yearid = 2017) as table1 join (select b.playerid from teams t join batting as b using(teamid, yearid) where t.WSWin = 'Y' and t.yearid = 2019) as table2 using(playerid), people as p where table1.playerid = p.playerid;
+
+/* (4) Using UNION, find the names of hall of fame members born in Cuba or any person who played at a college in North Dakota. */ 
+(select concat(nameFirst, ' ', nameLast) as name from halloffame join people using(playerid) where inducted = 'Y' and birthCountry = 'Cuba') union (select concat(nameFirst, ' ', nameLast) as name from schools s join collegeplaying c using(schoolid), people as p where p.playerid = c.playerid and s.state = 'ND');
+
+/* (5) Use a correlated subquery to find the name of the player with the most home runs hit for each current major league baseball team. A team is current if they have a 2019 yearid. Don't consider franchises. Include the number of home runs hit for that team and the team id in the output. there should be 30 */ 
+select concat(nameFirst, ' ', nameLast) as name, hr, teamid from people p, batting b0 where p.playerid = b0.playerid and yearid = 2019 and hr = (select max(hr) from batting b1 where yearid = 2019 and b1.teamid = b0.teamid) order by teamid;
+
+/* (6) Using any technique, find the name of the player and the teamid such that the player played on the team and has more career home runs than any other player who played for that team. Include the number of home runs in the output. use teamid */
+select distinct t1.playerid, t2.teamid from ((select playerid, sum(hr) as sum_hr from batting b group by playerid) t1 join (select playerid, teamid from batting) t2 using(playerid)) join ((select playerid, sum(hr) as sum_hr from batting b group by playerid) t3 join (select playerid, teamid from batting) t4 using(playerid)) where t2.teamid = t4.teamid and t1.sum_hr > t3.sum_hr;
+
+/*select playerid, teamid, sum_hr from (select playerid, sum(hr) as sum_hr from batting b group by playerid) t1 join (select playerid, teamid from batting order by playerid) t2 using(playerid) where sum_hr >= all (select sum_hr from (select playerid, sum(hr) as sum_hr from batting b group by playerid) t3 join (select playerid, teamid from batting order by playerid) t4 using(playerid) where t2.teamid = t4.teamid); 
+*/
+
+
+/* (7) Using the subset construct, find the number of players who played in all of the All-Star games in which Justin Upton (playerid 'uptonju01') played. */
+select distinct concat(nameFirst, ' ', nameLast) as name from allstarfull a0 join people using(playerid) where not exists ((select yearid from allstarfull where playerid = 'uptonju01') except (select yearid from allstarfull a1 where GP = 1 and a1.playerid <> 'uptonju01' and a0.playerid = a1.playerid));
+
+/* (8) Using the set cardinality construct, find the number of players who played in all of the All-Star games in which Justin Upton (playerid 'uptonju01') played. */
+select count(distinct playerid) as number_of_players from allstarfull a0 where (select count(yearid) from allstarfull where playerid = 'uptonju01') = (select count(a1.yearid) from allstarfull a1, allstarfull a2 where a1.yearid = a2.yearid and a2.playerid = 'uptonju01' and a1.gp = 1 and a1.playerid <> 'uptonju01' and a0.playerid = a1.playerid);
+
+/* (9) Using either construct, find the number of players who played in all of the All-Star games in which all people named Cy Young played. You are not allowed to hard code Cy Young's playerid. As an aside, the correct answer might surprise you. Cy Young */ 
+select count(distinct playerid) as number_of_players from allstarfull a0 where (select count(yearid) from allstarfull join people using(playerid) where nameFirst = 'Cy' and nameLast = 'Young') = (select count(a2.yearid) from allstarfull a1, allstarfull a2, people p where p.nameFirst = 'Cy' and p.nameLast = 'Young' and p.playerid = a1.playerid and a1.yearid = a2.yearid and a2.gp = 1 and a0.playerid = a2.playerid);
+
+
+/* (10) Find the playerid, teamid, yearid triples such that the player hit more home runs in a stint in that year than a team hit in that year. Only consider years after 1900. */
+select playerid, b.teamid, yearid from batting b join teams t using(yearid) where b.hr > t.hr;
