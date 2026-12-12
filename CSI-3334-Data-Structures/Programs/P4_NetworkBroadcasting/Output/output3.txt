@@ -1,0 +1,4 @@
+Total delay: 100
+Best server(s):
+boston_server
+washington_dc_server

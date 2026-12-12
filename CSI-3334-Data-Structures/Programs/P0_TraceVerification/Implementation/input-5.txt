@@ -1,0 +1,11 @@
+call istream
+return istream
+call read
+call go
+call jump
+call blow
+call run
+return run
+return blow
+return jump
+return go

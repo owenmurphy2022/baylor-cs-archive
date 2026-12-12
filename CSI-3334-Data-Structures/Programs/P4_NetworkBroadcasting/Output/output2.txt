@@ -1,0 +1,3 @@
+Total delay: 800
+Best server(s):
+seattle_server
